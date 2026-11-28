@@ -165,7 +165,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     すべての設定が完了した段階で、利用者に紐付く個人用ペットを1匹選択し、ペットの名前を設定する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{初回利用設定機能.png}
     \caption{初回利用設定機能}
@@ -183,7 +183,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     また、利用者がログアウトを選択した場合はログイン状態を解除し、ログイン画面に遷移する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{ログイン・ログアウト機能.png}
     \caption{ログイン・ログアウト機能}
@@ -211,7 +211,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     編集された情報をデータベースに保存する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{プロフィール管理機能.png}
     \caption{プロフィール管理機能}
@@ -227,7 +227,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     変更・再設定されたパスワードはハッシュ化を行い、データベースに安全に保存する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{パスワード変更機能.png}
     \caption{パスワード変更機能}
@@ -243,7 +243,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     本人認証ができれば、パスワードを変更できる。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{パスワード再設定機能.png}
     \caption{パスワード再設定機能}
@@ -262,12 +262,12 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     \item[出力：] 健康情報の登録結果
     \item[処理：]
     利用者が日々の運動、睡眠、食事などの健康情報と体重を入力し、登録できるようにする。
-    食事内容はAIが写真の読み込み、文字起こしを行い、利用者に手入力で編集・確認してもらう
+    食事内容はAIが写真の読み込み、文字起こしを行い、利用者に手入力で編集・確認してもらう。
     入力された情報には登録日時を付与しデータベースへ保存する。
-    また、記録するごとにペットへ経験値を付与する。
+    また、登録を行うことができるのは、当日のみとする。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{健康情報登録機能.png}
     \caption{健康情報登録機能}
@@ -288,7 +288,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     タスクの達成度は、運動・睡眠・食事で設定したタスクを、「達成したタスク数/設定した全てのタスク数」で表示する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{健康情報振り返り機能.png}
     \caption{健康情報振り返り機能}
@@ -302,10 +302,11 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     \item[処理：]
     利用者が登録済みの健康情報に誤りがあった場合、該当する情報を変更または削除できるようにする。
     変更の場合は新しい情報でデータベースを更新し、削除の場合は対象の情報を削除する。
-     % 健康診断情報を削除変更した場合も経験値は変わらない。
+    また、変更・削除を行えるのは当日のみとする。
+    % 健康診断情報を削除変更した場合も経験値は変わらない。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{健康情報変更・削除機能.png}
     \caption{健康情報変更・削除機能}
@@ -328,7 +329,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     また、設定された目標は日々のタスク生成に利用する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{長期目標設定機能.png}
     \caption{長期目標設定機能}
@@ -344,7 +345,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     利用者の健康診断の結果、利用者の希望に応じて目標内容を更新し、変更後の目標をデータベースに保存する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{長期目標変更機能.png}
     \caption{長期目標変更機能}
@@ -361,7 +362,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     提案されたメニューを画面に表示し、日々の食生活の改善を支援する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{AI食事メニュー提案機能.png}
     \caption{AI食事メニュー提案機能}
@@ -378,7 +379,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     提案された運動内容や実施時間を画面に表示し、無理のない運動習慣の形成を支援する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{AI運動メニュー提案機能.png}
     \caption{AI運動メニュー提案機能}
@@ -395,7 +396,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     日次タスクの生成はアプリの起動後、それぞれの項目でAIとチャットをした際に、自動生成される。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{日次タスク設定機能.png}
     \caption{日次タスク生成機能}
@@ -416,10 +417,11 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     \item[処理：]
     健康情報管理サブシステムからタスクの達成状況と記録の有無を受け取り、ペットに経験値を付与する。
     経験値が一定値に達した場合、ペットのレベルを上げる。ペットのレベルが一定値に達したら成長状態を更新する。
-    レベルが6または10のときに、それぞれペットの見た目が変わり、進化する。
+    レベルが0または6または10のときに、それぞれペットの見た目が変わり、進化する。
+    また、健康情報が編集・削除される可能性を踏まえて、経験値の付与は日付の変わったタイミングに前日の分を付与する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{ペット成長管理機能.png}
     \caption{ペット成長管理機能}
@@ -436,7 +438,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     登録されているペットを選択すると、ペットの名前、育て始めた日、成長・進化の記録などの詳細な情報が確認できる。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{ペット成長履歴管理.png}
     \caption{ペット成長履歴管理機能}
@@ -457,7 +459,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     利用者が所属する企業に設定されている企業共有ペットの情報を取得し、名前や現在のレベル、経験値などを画面に表示する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{企業共有ペット情報閲覧機能.png}
     \caption{企業共有ペット情報閲覧機能}
@@ -473,7 +475,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     また、各社員の順位や個人用ペット名、貢献度ポイントを確認できるようにする。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{初回利用設定機能.png}
     \caption{初回利用設定機能}
@@ -497,7 +499,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     初期ログイン情報は、社員が初回ログインできるように本人のメールアドレス宛てに通知する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.6\linewidth]{社員アカウント登録機能_フロー.png}
     \caption{社員アカウント登録機能}
@@ -514,7 +516,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     利用停止中、利用終了の社員はシステムにログインできないようにする。休職中などは利用停止中とし、退職などは利用終了となる。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{社員管理機能_フロー.png}
     \caption{社員アカウント編集機能}
@@ -537,7 +539,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     個々の社員の詳細な健康情報は表示せず、集計された情報のみを管理する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{タスク達成度集計機能_フロー.png}
     \caption{タスク達成状況集計機能}
@@ -561,7 +563,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     なお、対象者がいない場合はレベルを変更しない。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{企業ペット成長管理機能_フロー.png}
     \caption{企業用ペット成長管理機能}
@@ -578,7 +580,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     登録されているペットを選択すると、ペットの名前、育て始めた日、成長・進化の記録、性格、好きなものなどの詳細な情報が確認できる。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{初回利用設定機能.png}
     \caption{初回利用設定機能}
@@ -604,7 +606,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     利用前、利用停止中、契約終了は、その企業に所属する社員や企業管理者がシステムを利用できないようにする。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{企業情報登録機能.png}
     \caption{企業情報登録機能のフロー図}
@@ -622,7 +624,7 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
     また、利用停止中の企業について、必要に応じて利用を再開する。
 \end{description}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{企業情報変更機能.png}
     \caption{企業情報変更機能のフロー図}
@@ -630,13 +632,13 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 
 %4
 \section{ユーザーインタフェース}
-画面遷移図を図\ref{UI_change}に示し、画面の例を以降に示す。
+画面遷移図を図\ref{fig:UI_change}に示し、画面の例を以降に示す。
 
 \begin{figure}[H]
     \centering
-    \label{UI_change}
-    \includegraphics[width=0.8\linewidth]{画面遷移図.png}
-    \caption{UI遷移図}
+    \includegraphics[width=1.0\linewidth]{画面遷移図.png}
+    \caption{画面遷移図}
+    \label{fig:UI_change}
 \end{figure}
 
 \subsection{運営者}
@@ -968,7 +970,7 @@ Amazon\ CloudWatch\ Logsによりエラーログや
 \end{itemize}
 
 \subsection{ER図}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{ER図.png}
     \caption{ER図}
@@ -1174,7 +1176,7 @@ Amazon\ CloudWatch\ Logsによりエラーログや
 
 %7
 \section{ネットワーク設計}
-\ref{fig:2}はにおけるネットワーク構成である。
+図\ref{fig:2}はネットワーク構成である。
 アプリケーションの実行基盤となるWebサーバーは
 AWS(Amazon\ Web\ Services)上に構築する。
 データベースも同様である。
@@ -1184,7 +1186,7 @@ Webサーバーはデータベースサーバに格納されている情報を�
 また必要に応じてGoogle\ Gemini\ APIを利用し、
 様々な情報を提供する。
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{Gemini_Generated_Image_ozjf6sozjf6sozjf.jpeg}
     \caption{ネットワーク設計}
