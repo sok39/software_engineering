@@ -13,23 +13,23 @@
 \newcommand{\DBTable}[2]{%
 \small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.19\textwidth}|
-                    >{\raggedright\arraybackslash}p{0.16\textwidth}|
-                    >{\raggedright\arraybackslash}p{0.23\textwidth}|
-                    >{\raggedright\arraybackslash}p{0.30\textwidth}|}
-  \caption{#1}\\
-  \hline
-  \textbf{カラム名} & \textbf{データタイプ} & \textbf{制約条件} & \textbf{説明・補足}\\
-  \hline
-  \endfirsthead
-  \endhead
-  #2
+>{\raggedright\arraybackslash}p{0.16\textwidth}|
+>{\raggedright\arraybackslash}p{0.23\textwidth}|
+>{\raggedright\arraybackslash}p{0.30\textwidth}|}
+\caption{#1}\\
+\hline
+\textbf{カラム名} & \textbf{データタイプ} & \textbf{制約条件} & \textbf{説明・補足}\\
+\hline
+\endfirsthead
+\endhead
+#2
 \end{longtable}
 \normalsize
 }
 
 \lstset{
-  frame=single,
-  basicstyle=\ttfamily,
+frame=single,
+basicstyle=\ttfamily,
 }
 
 
@@ -91,14 +91,15 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 
 また契約した企業ないでは企業で1匹ペットが用意されている．
 企業で協力してペットを育てることでより継続のモチベーションを高められる．
+企業で育てるペットの情報は企業用ペットのタブから確認することができる．
 企業で育てるペットの情報は企業用ペット画面から確認することができる．
 ペットの成長度合いのほかに企業メンバーの貢献度や獲得経験値も確認できる．
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Gemini_Generated_Image_l7t527l7t527l7t5.jpeg}
-    \caption{機能概要}
-    \label{fig:1}
+\centering
+\includegraphics[width=0.8\linewidth]{Gemini_Generated_Image_l7t527l7t527l7t5.jpeg}
+\caption{機能概要}
+\label{fig:1}
 \end{figure}
 
 %3
@@ -112,17 +113,17 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 利用者が自身の健康状態を把握し、日々の健康管理や生活習慣の改善に取り組むための機能を提供する。
 
 \begin{itemize}
-    \item \textbf{ユーザー管理サブシステム}\\
-    利用者のアカウント情報の登録、確認、変更およびログイン情報の管理を行う。
+\item \textbf{ユーザー管理サブシステム}\\
+利用者のアカウント情報の登録、確認、変更およびログイン情報の管理を行う。
 
-    \item \textbf{健康情報管理サブシステム}\\
-    健康診断結果や日々の睡眠、食事、運動などの健康情報を記録・管理し、利用者が自身の健康状態を把握できるようにする。
+\item \textbf{健康情報管理サブシステム}\\
+健康診断結果や日々の睡眠、食事、運動などの健康情報を記録・管理し、利用者が自身の健康状態を把握できるようにする。
 
-    \item \textbf{健康目標管理サブシステム}\\
-    健康診断結果や利用者の希望に基づいて健康目標を設定し、目標の達成状況や進捗を管理する。
+\item \textbf{健康目標管理サブシステム}\\
+健康診断結果や利用者の希望に基づいて健康目標を設定し、目標の達成状況や進捗を管理する。
 
-    \item \textbf{個人用ペット育成サブシステム}\\
-    日々の健康管理への取り組みに応じて経験値を獲得し、個人用ペットの成長やレベルアップを楽しめる機能を提供する。
+\item \textbf{個人用ペット育成サブシステム}\\
+日々の健康管理への取り組みに応じて経験値を獲得し、個人用ペットの成長やレベルアップを楽しめる機能を提供する。
 \end{itemize}
 
 \subsubsection{導入企業向けのサブシステム}
@@ -130,11 +131,11 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 導入企業の担当者が、所属する社員のアカウントや企業全体の健康状況を管理し、健康増進の取り組みを支援するための機能を提供する。
 
 \begin{itemize}
-    \item \textbf{企業健康状況管理サブシステム}\\
-    社員の健康目標の達成状況などを集計し、個人が特定されない形で企業全体の健康状況を確認できるようにする。
+\item \textbf{企業健康状況管理サブシステム}\\
+社員の健康目標の達成状況などを集計し、個人が特定されない形で企業全体の健康状況を確認できるようにする。
 
-    \item \textbf{企業共有ペット管理サブシステム}\\
-    社員全体の健康管理への取り組みに応じて成長する企業共有ペットの状態や成長状況を管理する。
+\item \textbf{企業共有ペット管理サブシステム}\\
+社員全体の健康管理への取り組みに応じて成長する企業共有ペットの状態や成長状況を管理する。
 \end{itemize}
 
 \subsubsection{システム運営側向けのサブシステム}
@@ -142,9 +143,9 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 システム運営者が、導入企業の情報や契約内容を管理し、システム全体の運営を行うための機能を提供する。
 
 \begin{itemize}
-    \item \textbf{企業情報・契約内容管理}\\
-    導入企業の基本情報や管理者情報を登録・確認・変更・削除し、企業情報を一元管理する。
-    導入企業との契約期間、契約人数、契約状況などを管理する。
+\item \textbf{企業情報・契約内容管理}\\
+導入企業の基本情報や管理者情報を登録・確認・変更・削除し、企業情報を一元管理する。
+導入企業との契約期間、契約人数、契約状況などを管理する。
 \end{itemize}
 
 
@@ -157,96 +158,96 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) 初回利用設定機能}
 
 \begin{description}
-    \item[入力：] ログインID、初期パスワード、利用条件への同意、個人用ペットの選択、個人用ペットの名前、
-    \item[出力：] 登録完了情報、個人用ペット情報
-    \item[処理：]
-    社員が初めてシステムを利用する際に、企業管理者から発行されたログインIDと初期パスワードを使用してログインを行う。
-    利用規約への同意およびパスワードの変更を行う。
-    すべての設定が完了した段階で、利用者に紐付く個人用ペットを1匹選択し、ペットの名前を設定する。
+\item[入力：] ログインID、初期パスワード、利用条件への同意、個人用ペットの選択、個人用ペットの名前、
+\item[出力：] 登録完了情報、個人用ペット情報
+\item[処理：]
+社員が初めてシステムを利用する際に、企業管理者から発行されたログインIDと初期パスワードを使用してログインを行う。
+利用規約への同意およびパスワードの変更を行う。
+すべての設定が完了した段階で、利用者に紐付く個人用ペットを1匹選択し、ペットの名前を設定する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{初回利用設定機能.png}
-    \caption{初回利用設定機能}
+\centering
+\includegraphics[width=0.8\linewidth]{初回利用設定機能.png}
+\caption{初回利用設定機能}
 \end{figure}
 
 \subsubsection*{(b) ログイン・ログアウト機能}
 
 \begin{description}
-    \item[入力：] ログインID、パスワード
-    \item[出力：] ホーム画面
-    \item[処理：]
-    利用者が入力したログインIDとパスワードを登録されているアカウント情報と照合する。
-    認証に成功した場合はシステムへのログインを許可し、利用者専用のホーム画面を表示する。
-    認証に失敗した場合はエラーメッセージを表示する。
-    また、利用者がログアウトを選択した場合はログイン状態を解除し、ログイン画面に遷移する。
+\item[入力：] ログインID、パスワード
+\item[出力：] ホーム画面
+\item[処理：]
+利用者が入力したログインIDとパスワードを登録されているアカウント情報と照合する。
+認証に成功した場合はシステムへのログインを許可し、利用者専用のホーム画面を表示する。
+認証に失敗した場合はエラーメッセージを表示する。
+また、利用者がログアウトを選択した場合はログイン状態を解除し、ログイン画面に遷移する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{ログイン・ログアウト機能.png}
-    \caption{ログイン・ログアウト機能}
+\centering
+\includegraphics[width=0.8\linewidth]{ログイン・ログアウト機能.png}
+\caption{ログイン・ログアウト機能}
 \end{figure}
 
 \subsubsection*{(c) プロフィール管理機能}
 
 \begin{description}
-    \item[入力：] 健康診断の結果の写真 
-    \item[出力：] 写真から読み取れた内容
-    \item[処理：]
-    利用者が自身の健康診断の結果を登録・変更できるようにする。
-    健康診断の結果は写真で撮影し、個人情報が映らないように自身でトリミングを行った写真をアップロードする。
-    その写真をAIが読み取り、読み取った結果を利用者に確認してもらい、編集または登録を行う。
+\item[入力：] 健康診断の結果の写真 
+\item[出力：] 写真から読み取れた内容
+\item[処理：]
+利用者が自身の健康診断の結果を登録・変更できるようにする。
+健康診断の結果は写真で撮影し、個人情報が映らないように自身でトリミングを行った写真をアップロードする。
+その写真をAIが読み取り、読み取った結果を利用者に確認してもらい、編集または登録を行う。
 \end{description}
 
 上記の処理で編集を選択した場合または、登録後に変更を行う場合、以下の処理に移る。
 
 \begin{description}
-    \item[入力（必須項目）：] 性別、健康診断受診日、検査結果の判定、医師からの指示、身長、体重、最高血圧、最低血圧、
-    \item[入力（任意項目）：] 腹囲、空腹時血糖値、HbA1c、LDLコレステロール、HDLコレステロール、中性脂肪、AST、ALT
-    \item[出力：] 登録・更新されたプロフィール情報
-    \item[処理：]
-    利用者が自身の健康診断の結果を登録・変更できるようにする。
-    編集された情報をデータベースに保存する。
+\item[入力（必須項目）：] 性別、健康診断受診日、検査結果の判定、医師からの指示、身長、体重、最高血圧、最低血圧、
+\item[入力（任意項目）：] 腹囲、空腹時血糖値、HbA1c、LDLコレステロール、HDLコレステロール、中性脂肪、AST、ALT
+\item[出力：] 登録・更新されたプロフィール情報
+\item[処理：]
+利用者が自身の健康診断の結果を登録・変更できるようにする。
+編集された情報をデータベースに保存する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{プロフィール管理機能.png}
-    \caption{プロフィール管理機能}
+\centering
+\includegraphics[width=0.8\linewidth]{プロフィール管理機能.png}
+\caption{プロフィール管理機能}
 \end{figure}
 
 \subsubsection*{(d) パスワード変更機能}
 
 \begin{description}
-    \item[入力：] 現在のパスワードまたは初期パスワード、新しいパスワード
-    \item[出力：] パスワード変更結果
-    \item[処理：]
-    利用者が現在のパスワードまたは初期パスワードを入力し、新しいパスワードに変更できるようにする。
-    変更・再設定されたパスワードはハッシュ化を行い、データベースに安全に保存する。
+\item[入力：] 現在のパスワードまたは初期パスワード、新しいパスワード
+\item[出力：] パスワード変更結果
+\item[処理：]
+利用者が現在のパスワードまたは初期パスワードを入力し、新しいパスワードに変更できるようにする。
+変更・再設定されたパスワードはハッシュ化を行い、データベースに安全に保存する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{パスワード変更機能.png}
-    \caption{パスワード変更機能}
+\centering
+\includegraphics[width=0.8\linewidth]{パスワード変更機能.png}
+\caption{パスワード変更機能}
 \end{figure}
 
 \subsubsection*{(e) パスワード再設定機能}
 \begin{description}
-    \item[入力：] ログインID、メールアドレス、認証コード、新しいパスワード
-    \item[出力：] パスワード変更結果
-    \item[処理：]
-    パスワードを忘れた場合にパスワードを変更できるようにする。
-    利用者がログインIDとをメールアドレスを入力し、メースアドレスから本人認証を行う。
-    本人認証ができれば、パスワードを変更できる。
+\item[入力：] ログインID、メールアドレス、認証コード、新しいパスワード
+\item[出力：] パスワード変更結果
+\item[処理：]
+パスワードを忘れた場合にパスワードを変更できるようにする。
+利用者がログインIDとをメールアドレスを入力し、メースアドレスから本人認証を行う。
+本人認証ができれば、パスワードを変更できる。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{パスワード再設定機能.png}
-    \caption{パスワード再設定機能}
+\centering
+\includegraphics[width=0.8\linewidth]{パスワード再設定機能.png}
+\caption{パスワード再設定機能}
 \end{figure}
 
 \subsection{健康情報管理サブシステム}
@@ -258,58 +259,58 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) 健康情報登録機能}
 
 \begin{description}
-    \item[入力（任意項目）：] 運動内容、運動時間、睡眠時間、食事内容（写真または手入力）、体重
-    \item[出力：] 健康情報の登録結果
-    \item[処理：]
-    利用者が日々の運動、睡眠、食事などの健康情報と体重を入力し、登録できるようにする。
-    食事内容はAIが写真の読み込み、文字起こしを行い、利用者に手入力で編集・確認してもらう。
-    入力された情報には登録日時を付与しデータベースへ保存する。
-    また、登録を行うことができるのは、当日のみとする。
+\item[入力（任意項目）：] 運動内容、運動時間、睡眠時間、食事内容（写真または手入力）、体重
+\item[出力：] 健康情報の登録結果
+\item[処理：]
+利用者が日々の運動、睡眠、食事などの健康情報と体重を入力し、登録できるようにする。
+食事内容はAIが写真の読み込み、文字起こしを行い、利用者に手入力で編集・確認してもらう。
+入力された情報には登録日時を付与しデータベースへ保存する。
+また、登録を行うことができるのは、当日のみとする。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{健康情報登録機能.png}
-    \caption{健康情報登録機能}
+\centering
+\includegraphics[width=0.8\linewidth]{健康情報登録機能.png}
+\caption{健康情報登録機能}
 \end{figure}
 
 \subsubsection*{(b) 健康情報振り返り機能}
 
 \begin{description}
-    \item[入力：] 閲覧対象月
-    \item[出力：] 登録済みの健康情報、タスクの達成度
-    \item[処理：]
-    利用者が自身の健康情報を確認できるようにする。
-    指定した月の運動、睡眠、食事、体重などの情報とタスクの達成度をデータベースから取得し、画面に表示する。
-    運動では、運動時間の推移と消費カロリーの推移、それぞれの平均を表示する。
-    睡眠では、睡眠時間の推移と平均睡眠時間を表示する。
-    食事では、AIがその日、接種した食事の内容から使用された食材を予測し、そこから接種カロリーの推移と平均摂取カロリー、PFCバランスの概算を表示する。
-    体重では、体重の推移を表示する。
-    タスクの達成度は、運動・睡眠・食事で設定したタスクを、「達成したタスク数/設定した全てのタスク数」で表示する。
+\item[入力：] 閲覧対象月
+\item[出力：] 登録済みの健康情報、タスクの達成度
+\item[処理：]
+利用者が自身の健康情報を確認できるようにする。
+指定した月の運動、睡眠、食事、体重などの情報とタスクの達成度をデータベースから取得し、画面に表示する。
+運動では、運動時間の推移と消費カロリーの推移、それぞれの平均を表示する。
+睡眠では、睡眠時間の推移と平均睡眠時間を表示する。
+食事では、AIがその日、接種した食事の内容から使用された食材を予測し、そこから接種カロリーの推移と平均摂取カロリー、PFCバランスの概算を表示する。
+体重では、体重の推移を表示する。
+タスクの達成度は、運動・睡眠・食事で設定したタスクを、「達成したタスク数/設定した全てのタスク数」で表示する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{健康情報振り返り機能.png}
-    \caption{健康情報振り返り機能}
+\centering
+\includegraphics[width=0.8\linewidth]{健康情報振り返り機能.png}
+\caption{健康情報振り返り機能}
 \end{figure}
 
 \subsubsection*{(c) 健康情報変更・削除機能}
 
 \begin{description}
-    \item[入力：] 変更対象の健康情報、新しい健康情報、削除対象の健康情報
-    \item[出力：] 健康情報の変更・削除結果
-    \item[処理：]
-    利用者が登録済みの健康情報に誤りがあった場合、該当する情報を変更または削除できるようにする。
-    変更の場合は新しい情報でデータベースを更新し、削除の場合は対象の情報を削除する。
-    また、変更・削除を行えるのは当日のみとする。
-    % 健康診断情報を削除変更した場合も経験値は変わらない。
+\item[入力：] 変更対象の健康情報、新しい健康情報、削除対象の健康情報
+\item[出力：] 健康情報の変更・削除結果
+\item[処理：]
+利用者が登録済みの健康情報に誤りがあった場合、該当する情報を変更または削除できるようにする。
+変更の場合は新しい情報でデータベースを更新し、削除の場合は対象の情報を削除する。
+また、変更・削除を行えるのは当日のみとする。
+% 健康診断情報を削除変更した場合も経験値は変わらない。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{健康情報変更・削除機能.png}
-    \caption{健康情報変更・削除機能}
+\centering
+\includegraphics[width=0.8\linewidth]{健康情報変更・削除機能.png}
+\caption{健康情報変更・削除機能}
 \end{figure}
 
 \subsection{長期目標・タスク管理サブシステム}
@@ -321,85 +322,85 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) 長期目標設定機能}
 
 \begin{description}
-    \item[入力：] 利用者のプロフィール情報、利用者の希望
-    \item[出力：] 長期目標の登録結果
-    \item[処理：]
-    利用者の健康診断の結果や利用者の希望に応じた長期目標をAIが提案する。
-    AIが提案した目標から利用者自身に合った目標を選択し、データベースに保存する。
-    また、設定された目標は日々のタスク生成に利用する。
+\item[入力：] 利用者のプロフィール情報、利用者の希望
+\item[出力：] 長期目標の登録結果
+\item[処理：]
+利用者の健康診断の結果や利用者の希望に応じた長期目標をAIが提案する。
+AIが提案した目標から利用者自身に合った目標を選択し、データベースに保存する。
+また、設定された目標は日々のタスク生成に利用する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{長期目標設定機能.png}
-    \caption{長期目標設定機能}
+\centering
+\includegraphics[width=0.8\linewidth]{長期目標設定機能.png}
+\caption{長期目標設定機能}
 \end{figure}
 
 \subsubsection*{(b) 長期目標変更機能}
 
 \begin{description}
-    \item[入力：] 利用者のプロフィール情報、利用者の希望
-    \item[出力：] 長期目標の変更結果
-    \item[処理：]
-    利用者が設定済みの長期目標を変更できるようにする。
-    利用者の健康診断の結果、利用者の希望に応じて目標内容を更新し、変更後の目標をデータベースに保存する。
+\item[入力：] 利用者のプロフィール情報、利用者の希望
+\item[出力：] 長期目標の変更結果
+\item[処理：]
+利用者が設定済みの長期目標を変更できるようにする。
+利用者の健康診断の結果、利用者の希望に応じて目標内容を更新し、変更後の目標をデータベースに保存する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{長期目標変更機能.png}
-    \caption{長期目標変更機能}
+\centering
+\includegraphics[width=0.8\linewidth]{長期目標変更機能.png}
+\caption{長期目標変更機能}
 \end{figure}
 
 \subsubsection*{(c) AI食事メニュー提案機能}
 
 \begin{description}
-    \item[入力：] プロフィール情報、その日の食事予定、長期目標
-    \item[出力：] おすすめの食事メニュー
-    \item[処理：]
-    利用者のプロフィール情報やその日の食事予定、設定された長期目標をAIが分析し、個人に適した食事メニューを提案する。
-    本機能は利用者とAIのチャット形式で行うものとする。
-    提案されたメニューを画面に表示し、日々の食生活の改善を支援する。
+\item[入力：] プロフィール情報、その日の食事予定、長期目標
+\item[出力：] おすすめの食事メニュー
+\item[処理：]
+利用者のプロフィール情報やその日の食事予定、設定された長期目標をAIが分析し、個人に適した食事メニューを提案する。
+本機能は利用者とAIのチャット形式で行うものとする。
+提案されたメニューを画面に表示し、日々の食生活の改善を支援する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{AI食事メニュー提案機能.png}
-    \caption{AI食事メニュー提案機能}
+\centering
+\includegraphics[width=0.8\linewidth]{AI食事メニュー提案機能.png}
+\caption{AI食事メニュー提案機能}
 \end{figure}
 
 \subsubsection*{(d) AI運動メニュー提案機能}
 
 \begin{description}
-    \item[入力：] プロフィール情報、運動経験、運動可能時間、長期目標
-    \item[出力：] おすすめの運動メニュー、運動時間
-    \item[処理：]
-    利用者のプロフィール情報や運動経験、利用可能時間、設定された長期目標をAIが分析し、個人に適した運動メニューを提案する。
-    本機能は利用者とAIのチャット形式で行うものとする。
-    提案された運動内容や実施時間を画面に表示し、無理のない運動習慣の形成を支援する。
+\item[入力：] プロフィール情報、運動経験、運動可能時間、長期目標
+\item[出力：] おすすめの運動メニュー、運動時間
+\item[処理：]
+利用者のプロフィール情報や運動経験、利用可能時間、設定された長期目標をAIが分析し、個人に適した運動メニューを提案する。
+本機能は利用者とAIのチャット形式で行うものとする。
+提案された運動内容や実施時間を画面に表示し、無理のない運動習慣の形成を支援する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{AI運動メニュー提案機能.png}
-    \caption{AI運動メニュー提案機能}
+\centering
+\includegraphics[width=0.8\linewidth]{AI運動メニュー提案機能.png}
+\caption{AI運動メニュー提案機能}
 \end{figure}
 
 \subsubsection*{(e) 日次タスク生成機能}
 
 \begin{description}
-    \item[入力：] 設定済みの長期目標、プロフィール情報、利用者の希望、AIによる提案内容
-    \item[出力：] AIにより提案されたタスク
-    \item[処理：]
-    利用者の長期目標やプロフィール情報、利用者の希望に基づいて、AIが当日に取り組むべきタスクを生成する。
-    運動、睡眠、食事のそれぞれの項目で、日ごとにタスクを設定する。
-    日次タスクの生成はアプリの起動後、それぞれの項目でAIとチャットをした際に、自動生成される。
+\item[入力：] 設定済みの長期目標、プロフィール情報、利用者の希望、AIによる提案内容
+\item[出力：] AIにより提案されたタスク
+\item[処理：]
+利用者の長期目標やプロフィール情報、利用者の希望に基づいて、AIが当日に取り組むべきタスクを生成する。
+運動、睡眠、食事のそれぞれの項目で、日ごとにタスクを設定する。
+日次タスクの生成はアプリの起動後、それぞれの項目でAIとチャットをした際に、自動生成される。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{日次タスク設定機能.png}
-    \caption{日次タスク生成機能}
+\centering
+\includegraphics[width=0.8\linewidth]{日次タスク設定機能.png}
+\caption{日次タスク生成機能}
 \end{figure}
 
 \subsection{ペット育成サブシステム}
@@ -412,36 +413,36 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) ペット成長管理機能}
 
 \begin{description}
-    \item[入力：] 利用者ID、タスク達成情報
-    \item[出力：] 経験値の付与結果、レベル、成長状態
-    \item[処理：]
-    健康情報管理サブシステムからタスクの達成状況と記録の有無を受け取り、ペットに経験値を付与する。
-    経験値が一定値に達した場合、ペットのレベルを上げる。ペットのレベルが一定値に達したら成長状態を更新する。
-    レベルが0または6または10のときに、それぞれペットの見た目が変わり、進化する。
-    また、健康情報が編集・削除される可能性を踏まえて、経験値の付与は日付の変わったタイミングに前日の分を付与する。
+\item[入力：] 利用者ID、タスク達成情報
+\item[出力：] 経験値の付与結果、レベル、成長状態
+\item[処理：]
+健康情報管理サブシステムからタスクの達成状況と記録の有無を受け取り、ペットに経験値を付与する。
+経験値が一定値に達した場合、ペットのレベルを上げる。ペットのレベルが一定値に達したら成長状態を更新する。
+レベルが0または6または10のときに、それぞれペットの見た目が変わり、進化する。
+また、健康情報が編集・削除される可能性を踏まえて、経験値の付与は日付の変わったタイミングに前日の分を付与する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{ペット成長管理機能.png}
-    \caption{ペット成長管理機能}
+\centering
+\includegraphics[width=0.8\linewidth]{ペット成長管理機能.png}
+\caption{ペット成長管理機能}
 \end{figure}
 
 \subsubsection*{(b) ペット成長履歴管理機能}
 
 \begin{description}
-    \item[入力：] 利用者ID
-    \item[出力：] ペットの成長履歴
-    \item[処理：]
-    利用者が育てたことのあるペットについて、いつでも図鑑形式で閲覧することができる機能。
-    育てたことのないペットについては、クエスチョンマークを表示し、閲覧できないこととする。
-    登録されているペットを選択すると、ペットの名前、育て始めた日、成長・進化の記録などの詳細な情報が確認できる。
+\item[入力：] 利用者ID
+\item[出力：] ペットの成長履歴
+\item[処理：]
+利用者が育てたことのあるペットについて、いつでも図鑑形式で閲覧することができる機能。
+育てたことのないペットについては、クエスチョンマークを表示し、閲覧できないこととする。
+登録されているペットを選択すると、ペットの名前、育て始めた日、成長・進化の記録などの詳細な情報が確認できる。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{ペット成長履歴管理.png}
-    \caption{ペット成長履歴管理機能}
+\centering
+\includegraphics[width=0.8\linewidth]{ペット成長履歴管理.png}
+\caption{ペット成長履歴管理機能}
 \end{figure}
 
 \subsection{企業共有ペット閲覧サブシステム}
@@ -453,32 +454,32 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) 企業共有ペット情報閲覧機能}
 
 \begin{description} 
-    \item[入力：] 企業コード
-    \item[出力：] 企業共有ペットの名前、現在のレベル、経験値、成長状態
-    \item[処理：] 
-    利用者が所属する企業に設定されている企業共有ペットの情報を取得し、名前や現在のレベル、経験値などを画面に表示する。
+\item[入力：] 企業コード
+\item[出力：] 企業共有ペットの名前、現在のレベル、経験値、成長状態
+\item[処理：] 
+利用者が所属する企業に設定されている企業共有ペットの情報を取得し、名前や現在のレベル、経験値などを画面に表示する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{企業共有ペット情報閲覧機能.png}
-    \caption{企業共有ペット情報閲覧機能}
+\centering
+\includegraphics[width=0.8\linewidth]{企業共有ペット情報閲覧機能.png}
+\caption{企業共有ペット情報閲覧機能}
 \end{figure}
 
 \subsubsection*{(b) 社員貢献度ランキング閲覧機能}
 
 \begin{description}
-    \item [入力：] 企業コード、集計期間
-    \item [出力：] 貢献度上位10名のランキング、順位、社員の個人用ペット名、貢献度ポイント
-    \item [処理：] 
-    各社員の個人ペットが獲得した経験値を集計し、企業内で貢献度の高い上位10名をランキング形式で表示する。
-    また、各社員の順位や個人用ペット名、貢献度ポイントを確認できるようにする。
+\item [入力：] 企業コード、集計期間
+\item [出力：] 貢献度上位10名のランキング、順位、社員の個人用ペット名、貢献度ポイント
+\item [処理：] 
+各社員の個人ペットが獲得した経験値を集計し、企業内で貢献度の高い上位10名をランキング形式で表示する。
+また、各社員の順位や個人用ペット名、貢献度ポイントを確認できるようにする。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{社員貢献度ランキング閲覧機能.png}
-    \caption{社員貢献度ランキング閲覧機能}
+\centering
+\includegraphics[width=0.8\linewidth]{社員貢献度ランキング閲覧機能.png}
+\caption{社員貢献度ランキング閲覧機能}
 \end{figure}
 
 \subsection{社員アカウント管理サブシステム}
@@ -491,35 +492,35 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) 社員アカウント登録機能}
 
 \begin{description}
-    \item[入力：] 社員番号、ランダムパスワード（初期パスワード）、メールアドレス
-    \item[出力：] アカウント登録結果
-    \item[処理：]
-    管理者が入力内容をCSVファイルにまとめて入力し、社員のアカウントを新規登録する。
-    また、社員番号を利用者IDとして設定し、ランダムパスワードを生成し、初期パスワードとして設定する。
-    初期ログイン情報は、社員が初回ログインできるように本人のメールアドレス宛てに通知する。
+\item[入力：] 社員番号、ランダムパスワード（初期パスワード）、メールアドレス
+\item[出力：] アカウント登録結果
+\item[処理：]
+管理者が入力内容をCSVファイルにまとめて入力し、社員のアカウントを新規登録する。
+また、社員番号を利用者IDとして設定し、ランダムパスワードを生成し、初期パスワードとして設定する。
+初期ログイン情報は、社員が初回ログインできるように本人のメールアドレス宛てに通知する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\linewidth]{社員アカウント登録機能_フロー.png}
-    \caption{社員アカウント登録機能}
+\centering
+\includegraphics[width=0.6\linewidth]{社員アカウント登録機能_フロー.png}
+\caption{社員アカウント登録機能}
 \end{figure}
 
 \subsubsection*{(b) 社員アカウント編集機能}
 
 \begin{description}
-    \item[入力：] 利用者ID、利用ステータスの選択
-    \item[出力：] 変更結果
-    \item[処理：]
-    利用ステータス以外の情報は編集できないとし、退職や休職、復職などに応じて、社員アカウントのステータスを変更する。
-    利用ステータスは、利用中、利用停止中、利用終了の3つから選択する。
-    利用停止中、利用終了の社員はシステムにログインできないようにする。休職中などは利用停止中とし、退職などは利用終了となる。
+\item[入力：] 利用者ID、利用ステータスの選択
+\item[出力：] 変更結果
+\item[処理：]
+利用ステータス以外の情報は編集できないとし、退職や休職、復職などに応じて、社員アカウントのステータスを変更する。
+利用ステータスは、利用中、利用停止中、利用終了の3つから選択する。
+利用停止中、利用終了の社員はシステムにログインできないようにする。休職中などは利用停止中とし、退職などは利用終了となる。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{社員管理機能_フロー.png}
-    \caption{社員アカウント編集機能}
+\centering
+\includegraphics[width=0.8\linewidth]{社員管理機能_フロー.png}
+\caption{社員アカウント編集機能}
 \end{figure}
 
 \subsection{企業健康状況管理サブシステム}
@@ -532,17 +533,17 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) タスク達成状況集計機能}
 
 \begin{description}
-    \item[入力：] 企業ID、集計対象月、社員のタスク標達成情報
-    \item[出力：] 平均タスクの達成率
-    \item[処理：]
-    社員ごとのタスクの達成情報を集計し、企業全体の平均達成率を算出し、表示する。
-    個々の社員の詳細な健康情報は表示せず、集計された情報のみを管理する。
+\item[入力：] 企業ID、集計対象月、社員のタスク標達成情報
+\item[出力：] 平均タスクの達成率
+\item[処理：]
+社員ごとのタスクの達成情報を集計し、企業全体の平均達成率を算出し、表示する。
+個々の社員の詳細な健康情報は表示せず、集計された情報のみを管理する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{タスク達成度集計機能_フロー.png}
-    \caption{タスク達成状況集計機能}
+\centering
+\includegraphics[width=0.8\linewidth]{タスク達成度集計機能_フロー.png}
+\caption{タスク達成状況集計機能}
 \end{figure}
 
 \subsection{企業共有ペット管理サブシステム}
@@ -555,35 +556,35 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) 企業共有ペット成長管理機能}
 
 \begin{description}
-    \item[入力：] 企業コード、社員全体のタスク達成状況
-    \item[出力：] ペットの成長結果、更新後のレベル、経験値
-    \item[処理：]
-    社員全体のタスクの達成状況を集計し、あらかじめ設定された成長条件に基づいて企業共有ペットのレベルを更新する。
-    例えば、対象となる社員の50\%以上がその日の目標を達成した場合は経験値を10上げ、75\%以上がその日の目標を達成した場合は経験値を20上げ、半数未満の場合は経験値を5下げる。
-    なお、対象者がいない場合はレベルを変更しない。
+\item[入力：] 企業コード、社員全体のタスク達成状況
+\item[出力：] ペットの成長結果、更新後のレベル、経験値
+\item[処理：]
+社員全体のタスクの達成状況を集計し、あらかじめ設定された成長条件に基づいて企業共有ペットのレベルを更新する。
+例えば、対象となる社員の50\%以上がその日の目標を達成した場合は経験値を10上げ、75\%以上がその日の目標を達成した場合は経験値を20上げ、半数未満の場合は経験値を5下げる。
+なお、対象者がいない場合はレベルを変更しない。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{企業ペット成長管理機能_フロー.png}
-    \caption{企業用ペット成長管理機能}
+\centering
+\includegraphics[width=0.8\linewidth]{企業ペット成長管理機能_フロー.png}
+\caption{企業用ペット成長管理機能}
 \end{figure}
 
 \subsubsection*{(b) 企業共有ペット成長履歴管理機能}
 
 \begin{description}
-    \item[入力：] 企業コード
-    \item[出力：] ペットの成長履歴
-    \item[処理：]
-    企業が育てたことのあるペットについて、いつでも図鑑形式で閲覧することができる機能。
-    育てたことのないペットについては、クエスチョンマークを表示し、閲覧できないこととする。
-    登録されているペットを選択すると、ペットの名前、育て始めた日、成長・進化の記録、性格、好きなものなどの詳細な情報が確認できる。
+\item[入力：] 企業コード
+\item[出力：] ペットの成長履歴
+\item[処理：]
+企業が育てたことのあるペットについて、いつでも図鑑形式で閲覧することができる機能。
+育てたことのないペットについては、クエスチョンマークを表示し、閲覧できないこととする。
+登録されているペットを選択すると、ペットの名前、育て始めた日、成長・進化の記録、性格、好きなものなどの詳細な情報が確認できる。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{ペット成長履歴管理.png}
-    \caption{企業共有ペット成長履歴管理機能}
+\centering
+\includegraphics[width=0.8\linewidth]{ペット成長履歴管理.png}
+\caption{企業共有ペット成長履歴管理機能}
 \end{figure}
 
 \subsection{企業情報管理サブシステム}
@@ -596,293 +597,293 @@ UIは後の説明で登場するが、ホーム画面、食事画面、運動画
 \subsubsection*{(a) 企業情報登録機能}
 
 \begin{description}
-    \item[入力：] 企業名、連絡先、契約人数、契約期間、企業コード、メールアドレス、利用ステータス
-    \item[出力：] 企業登録結果、初期パスワード、管理者登録結果
-    \item[処理：]
-    新たにシステムを導入する企業の情報を入力し、企業情報、管理者のアカウントを新規登録する。
-    管理者IDは企業コードとし、初期パスワードは契約期間の開始年月日とする。
-    また、登録した管理者に対して初期ログイン情報を発行し、本人が初回ログインできるようにメールアドレス宛てに通知する。
-    利用ステータスは、利用開始前、利用中、利用停止中、契約終了の4つから選択する。
-    利用前、利用停止中、契約終了は、その企業に所属する社員や企業管理者がシステムを利用できないようにする。
+\item[入力：] 企業名、連絡先、契約人数、契約期間、企業コード、メールアドレス、利用ステータス
+\item[出力：] 企業登録結果、初期パスワード、管理者登録結果
+\item[処理：]
+新たにシステムを導入する企業の情報を入力し、企業情報、管理者のアカウントを新規登録する。
+管理者IDは企業コードとし、初期パスワードは契約期間の開始年月日とする。
+また、登録した管理者に対して初期ログイン情報を発行し、本人が初回ログインできるようにメールアドレス宛てに通知する。
+利用ステータスは、利用開始前、利用中、利用停止中、契約終了の4つから選択する。
+利用前、利用停止中、契約終了は、その企業に所属する社員や企業管理者がシステムを利用できないようにする。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{企業情報登録機能.png}
-    \caption{企業情報登録機能のフロー図}
+\centering
+\includegraphics[width=0.8\linewidth]{企業情報登録機能.png}
+\caption{企業情報登録機能のフロー図}
 \end{figure}
 
 \subsubsection*{(b) 企業情報変更機能}
 
 \begin{description}
-    \item[入力：] 企業コード、変更する企業情報
-    \item[出力：] 企業情報の更新結果
-    \item[処理：]
-    登録済みの企業情報について変更を行い、最新の情報に更新する。
-    企業情報について、企業コード以外は編集できるようにする。
-    契約終了や利用上の問題などに応じて、企業単位でシステムの利用を停止する。
-    また、利用停止中の企業について、必要に応じて利用を再開する。
+\item[入力：] 企業コード、変更する企業情報
+\item[出力：] 企業情報の更新結果
+\item[処理：]
+登録済みの企業情報について変更を行い、最新の情報に更新する。
+企業情報について、企業コード以外は編集できるようにする。
+契約終了や利用上の問題などに応じて、企業単位でシステムの利用を停止する。
+また、利用停止中の企業について、必要に応じて利用を再開する。
 \end{description}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{企業情報変更機能.png}
-    \caption{企業情報変更機能のフロー図}
+\centering
+\includegraphics[width=0.8\linewidth]{企業情報変更機能.png}
+\caption{企業情報変更機能のフロー図}
 \end{figure}
 
 %4
 \section{ユーザーインタフェース}
 画面遷移図を図\ref{fig:UI_change}に示し、画面の例を以降に示す。
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=1.0\linewidth]{画面遷移図.png}
-    \caption{画面遷移図}
-    \label{fig:UI_change}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\linewidth]{画面遷移図.png}
+\caption{画面遷移図}
+\label{fig:UI_change}
 \end{figure}
 
 \subsection{運営者}
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{運営者＿ホーム画面.png}
-    \caption{運営者\_ホーム画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{運営者＿ホーム画面.png}
+\caption{運営者\_ホーム画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{運営者＿企業管理画面.png}
-    \caption{運営者\_企業管理画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{運営者＿企業管理画面.png}
+\caption{運営者\_企業管理画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{運営者＿企業登録画面.png}
-    \caption{運営者\_企業登録画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{運営者＿企業登録画面.png}
+\caption{運営者\_企業登録画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{運営者＿企業編集画面.png}
-    \caption{運営者\_企業編集画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{運営者＿企業編集画面.png}
+\caption{運営者\_企業編集画面}
 \end{figure}
 
 \subsection{管理者}
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{管理者＿ホーム画面.png}
-    \caption{管理者\_ホーム画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{管理者＿ホーム画面.png}
+\caption{管理者\_ホーム画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{管理者＿企業ペット画面.png}
-    \caption{管理者\_企業ペット画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{管理者＿企業ペット画面.png}
+\caption{管理者\_企業ペット画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{管理者_社員管理画面(検索前).png}
-    \caption{管理者\_社員管理画面(検索前)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{管理者_社員管理画面(検索前).png}
+\caption{管理者\_社員管理画面(検索前)}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{管理者＿社員管理画面.png}
-    \caption{管理者\_社員管理画面(検索後)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{管理者＿社員管理画面.png}
+\caption{管理者\_社員管理画面(検索後)}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{管理者＿社員登録画面(アップロード前).png}
-    \caption{管理者\_社員登録画面(アップロード前)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{管理者＿社員登録画面(アップロード前).png}
+\caption{管理者\_社員登録画面(アップロード前)}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{管理者＿社員登録画面(入力後).png}
-    \caption{管理者\_社員登録画面(入力後)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{管理者＿社員登録画面(入力後).png}
+\caption{管理者\_社員登録画面(入力後)}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{管理者＿社員編集画面.png}
-    \caption{管理者\_社員編集画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{管理者＿社員編集画面.png}
+\caption{管理者\_社員編集画面}
 \end{figure}
 
 \subsection{共通}
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿パスワードを忘れ画面.png}
-    \caption{共通\_パスワードを忘れ画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿パスワードを忘れ画面.png}
+\caption{共通\_パスワードを忘れ画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿パスワード変更画面.png}
-    \caption{共通\_パスワード変更画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿パスワード変更画面.png}
+\caption{共通\_パスワード変更画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿パスワード変更完了画面.png}
-    \caption{共通\_パスワード変更完了画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿パスワード変更完了画面.png}
+\caption{共通\_パスワード変更完了画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿ペット詳細画面.png}
-    \caption{共通\_ペット詳細画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿ペット詳細画面.png}
+\caption{共通\_ペット詳細画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿ペット図鑑画面.png}
-    \caption{共通\_ペット図鑑画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿ペット図鑑画面.png}
+\caption{共通\_ペット図鑑画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿ログアウト確認画面.png}
-    \caption{共通\_ログアウト確認画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿ログアウト確認画面.png}
+\caption{共通\_ログアウト確認画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿ログアウト完了画面.png}
-    \caption{共通\_ログアウト完了画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿ログアウト完了画面.png}
+\caption{共通\_ログアウト完了画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿ログイン画面.png}
-    \caption{共通\_ログイン画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿ログイン画面.png}
+\caption{共通\_ログイン画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿新しいパスワード設定画面.png}
-    \caption{共通\_新しいパスワード設定画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿新しいパスワード設定画面.png}
+\caption{共通\_新しいパスワード設定画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿登録完了画面.png}
-    \caption{共通\_登録完了画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿登録完了画面.png}
+\caption{共通\_登録完了画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿認証コード入力画面.png}
-    \caption{共通\_認証コード入力画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿認証コード入力画面.png}
+\caption{共通\_認証コード入力画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{共通＿編集完了画面.png}
-    \caption{共通\_編集完了画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{共通＿編集完了画面.png}
+\caption{共通\_編集完了画面}
 \end{figure}
 
 \subsection{利用者}
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿チャット画面.png}
-    \caption{利用者\_チャット画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿チャット画面.png}
+\caption{利用者\_チャット画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿ペット選択画面.png}
-    \caption{利用者\_ペット選択画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿ペット選択画面.png}
+\caption{利用者\_ペット選択画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿ホーム画面(企業用).png}
-    \caption{利用者\_ホーム画面(企業用)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿ホーム画面(企業用).png}
+\caption{利用者\_ホーム画面(企業用)}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿ホーム画面(個人用).png}
-    \caption{利用者\_ホーム画面(個人用)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿ホーム画面(個人用).png}
+\caption{利用者\_ホーム画面(個人用)}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿運動・体重記録(手入力)画面.png}
-    \caption{利用者\_運動・体重記録(手入力)画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿運動・体重記録(手入力)画面.png}
+\caption{利用者\_運動・体重記録(手入力)画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿運動選択画面.png}
-    \caption{利用者\_運動選択画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿運動選択画面.png}
+\caption{利用者\_運動選択画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿健康診断結果登録画面.png}
-    \caption{利用者\_健康診断結果登録画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿健康診断結果登録画面.png}
+\caption{利用者\_健康診断結果登録画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿健康診断結果編集画面.png}
-    \caption{利用者\_健康診断結果編集画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿健康診断結果編集画面.png}
+\caption{利用者\_健康診断結果編集画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿食事記録(写真)画面.png}
-    \caption{利用者\_食事記録(写真)画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿食事記録(写真)画面.png}
+\caption{利用者\_食事記録(写真)画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿食事記録(手入力)画面.png}
-    \caption{利用者\_食事記録(手入力)画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿食事記録(手入力)画面.png}
+\caption{利用者\_食事記録(手入力)画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿食事選択画面.png}
-    \caption{利用者\_食事選択画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿食事選択画面.png}
+\caption{利用者\_食事選択画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿振り返り画面.png}
-    \caption{利用者\_振り返り画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿振り返り画面.png}
+\caption{利用者\_振り返り画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿新ペット選択画面.png}
-    \caption{利用者\_新ペット選択画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿新ペット選択画面.png}
+\caption{利用者\_新ペット選択画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿睡眠記録画面.png}
-    \caption{利用者\_睡眠記録画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿睡眠記録画面.png}
+\caption{利用者\_睡眠記録画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿設定メニュー画面.png}
-    \caption{利用者\_設定メニュー画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿設定メニュー画面.png}
+\caption{利用者\_設定メニュー画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿長期目標設定画面.png}
-    \caption{利用者\_長期目標設定画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿長期目標設定画面.png}
+\caption{利用者\_長期目標設定画面}
 \end{figure}
 
-\begin{figure}[htop]
-    \centering
-    \includegraphics[width=0.8\linewidth]{利用者＿利用規約同意画面.png}
-    \caption{利用者\_利用規約同意画面}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{利用者＿利用規約同意画面.png}
+\caption{利用者\_利用規約同意画面}
 \end{figure}
 
 %5
@@ -960,217 +961,217 @@ Amazon\ CloudWatch\ Logsによりエラーログや
 \section{データベース}
 \subsection{制約条件の略語}
 \begin{itemize}
-    \item PK：主キー
-    \item FK：外部キー
-    \item NN：NOT NULL
-    \item AI：AUTO INCREMENT
-    \item DF：DEFAULT
-    \item UQ：UNIQUE
-    \item CHECK：検査制約
+\item PK：主キー
+\item FK：外部キー
+\item NN：NOT NULL
+\item AI：AUTO INCREMENT
+\item DF：DEFAULT
+\item UQ：UNIQUE
+\item CHECK：検査制約
 \end{itemize}
 
 \subsection{ER図}
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=1\textwidth]{ER図.png}
-    \caption{ER図}
-    \label{fig:er}
+\centering
+\includegraphics[width=1\textwidth]{ER図.png}
+\caption{ER図}
+\label{fig:er}
 \end{figure}
 
 \subsection{アカウント・企業管理}
 
 \DBTable{users（ユーザー情報）}{
-    \code{account_id}     & INTEGER      & PK, NN, AI     & 内部管理用のユーザーID\\ \hline
-    \code{company_id}     & INTEGER      & FK,            & 企業コード\\ \hline
-    \code{user_id}        & VARCHAR(50)  & NN             & ログイン時に入力するID\\ \hline
-    \code{email}          & VARCHAR(255) & NN, UQ         & メールアドレス\\ \hline
-    \code{password}       & VARCHAR(255) & NN             & ハッシュ化したパスワード\\ \hline
-    \code{role}           & VARCHAR(20)  & NN, CHECK      & 権限 \\
-                          &              &                & CHECK（normal, admin, operator）\\ \hline
-    \code{status}         & VARCHAR(20)  & NN, CHECK, DF  & 利用状況 \\
-                          &              &                & CHECK（active, suspended, ended）\\
-                          &              &                & DF = active\\ \hline
-    \code{is_first_login} & BOOLEAN      & NN, DF         & 初回ログインかどうか\\
-                          &              &                & DF = TRUE（初回）\\ \hline
+\code{account_id}     & INTEGER      & PK, NN, AI     & 内部管理用のユーザーID\\ \hline
+\code{company_id}     & INTEGER      & FK,            & 企業コード\\ \hline
+\code{user_id}        & VARCHAR(50)  & NN             & ログイン時に入力するID\\ \hline
+\code{email}          & VARCHAR(255) & NN, UQ         & メールアドレス\\ \hline
+\code{password}       & VARCHAR(255) & NN             & ハッシュ化したパスワード\\ \hline
+\code{role}           & VARCHAR(20)  & NN, CHECK      & 権限 \\
+&              &                & CHECK（normal, admin, operator）\\ \hline
+\code{status}         & VARCHAR(20)  & NN, CHECK, DF  & 利用状況 \\
+&              &                & CHECK（active, suspended, ended）\\
+&              &                & DF = active\\ \hline
+\code{is_first_login} & BOOLEAN      & NN, DF         & 初回ログインかどうか\\
+&              &                & DF = TRUE（初回）\\ \hline
 }
 
 \DBTable{companies（企業情報）}{
-    \code{company_id}            & VARCHAR(50)  & PK, NN    & 企業コード\\ \hline
-    \code{company_name}          & VARCHAR(255) & NN, UQ    & 企業名\\ \hline
-    \code{phone_number}          & VARCHAR(20)  & NN        & 企業の連絡先電話番号\\ \hline
-    \code{email}                 & VARCHAR(255) & NN        & 企業の連絡先メールアドレス\\ \hline
-    \code{contract_people_count} & INTEGER      & NN, CHECK & 契約人数\\
-                                 &              &           & CHECK（1以上）\\ \hline
-    \code{contract_start_date}   & DATE         & NN        & 契約開始日\\ \hline
-    \code{contract_end_date}     & DATE         & NN        & 契約終了日\\ \hline
-    \code{usage_status}          & VARCHAR(20)  & NN, CHECK & 利用ステータス\\
-                                 &              &           & CHECK（before\_start, active, suspended, ended）\\ \hline
+\code{company_id}            & VARCHAR(50)  & PK, NN    & 企業コード\\ \hline
+\code{company_name}          & VARCHAR(255) & NN, UQ    & 企業名\\ \hline
+\code{phone_number}          & VARCHAR(20)  & NN        & 企業の連絡先電話番号\\ \hline
+\code{email}                 & VARCHAR(255) & NN        & 企業の連絡先メールアドレス\\ \hline
+\code{contract_people_count} & INTEGER      & NN, CHECK & 契約人数\\
+&              &           & CHECK（1以上）\\ \hline
+\code{contract_start_date}   & DATE         & NN        & 契約開始日\\ \hline
+\code{contract_end_date}     & DATE         & NN        & 契約終了日\\ \hline
+\code{usage_status}          & VARCHAR(20)  & NN, CHECK & 利用ステータス\\
+&              &           & CHECK（before\_start, active, suspended, ended）\\ \hline
 }
 
 \DBTable{password\_reset\_tokens（パスワード再設定情報）}{
-    \code{account_id}        & INTEGER      & PK, FK, NN & 内部管理用のユーザーID\\ \hline
-    \code{verification_code} & VARCHAR(255) & NN         & ハッシュ化した認証コード\\ \hline
-    \code{expires_at}        & DATE         & NN         & 認証コード有効期限\\ \hline
+\code{account_id}        & INTEGER      & PK, FK, NN & 内部管理用のユーザーID\\ \hline
+\code{verification_code} & VARCHAR(255) & NN         & ハッシュ化した認証コード\\ \hline
+\code{expires_at}        & DATE         & NN         & 認証コード有効期限\\ \hline
 }
 
 \DBTable{user\_profiles（プロフィール情報）}{
-    \code{account_id}               & INTEGER      & PK, FK, NN & 内部管理用のユーザーID\\ \hline
-    \code{gender}                   & VARCHAR(10)  & CHECK      & 性別\\
-                                    &              &            & CHECK（male, female, other）\\ \hline
-    \code{exercise_experience}      & VARCHAR(20)  & CHECK      & 運動経験\\
-                                    &              &            & CHECK（beginner, intermediate, advanced）\\ \hline
-    \code{checkup_date}             & DATE         & NN         & 健康診断受診日\\ \hline
-    \code{result_judgment}          & VARCHAR(50)  & NN         & 検査結果の判定\\ \hline
-    \code{doctor_instruction}       & TEXT         & NN         & 医師からの指示\\ \hline
-    \code{height}                   & DECIMAL(5,2) & NN         & 身長（cm）\\ \hline
-    \code{weight}                   & DECIMAL(5,2) & NN         & 体重（kg）\\ \hline
-    \code{systolic_blood_pressure}  & INTEGER      & NN         & 最高血圧（mmHg）\\ \hline
-    \code{diastolic_blood_pressure} & INTEGER      & NN         & 最低血圧（mmHg）\\ \hline
-    \code{waist_circumference}      & DECIMAL(5,2) & --         & 腹囲（cm）\\ \hline
-    \code{fasting_blood_glucose}    & DECIMAL(5,2) & --         & 空腹時血糖値\\ \hline
-    \code{hba1c}                    & DECIMAL(4,2) & --         & HbA1c（\%）\\ \hline
-    \code{ldl_cholesterol}          & INTEGER      & --         & LDLコレステロール\\ \hline
-    \code{hdl_cholesterol}          & INTEGER      & --         & HDLコレステロール\\ \hline
-    \code{triglycerides}            & INTEGER      & --         & 中性脂肪\\ \hline
-    \code{ast}                      & INTEGER      & --         & AST\\ \hline
-    \code{alt}                      & INTEGER      & --         & ALT\\ \hline
+\code{account_id}               & INTEGER      & PK, FK, NN & 内部管理用のユーザーID\\ \hline
+\code{gender}                   & VARCHAR(10)  & CHECK      & 性別\\
+&              &            & CHECK（male, female, other）\\ \hline
+\code{exercise_experience}      & VARCHAR(20)  & CHECK      & 運動経験\\
+&              &            & CHECK（beginner, intermediate, advanced）\\ \hline
+\code{checkup_date}             & DATE         & NN         & 健康診断受診日\\ \hline
+\code{result_judgment}          & VARCHAR(50)  & NN         & 検査結果の判定\\ \hline
+\code{doctor_instruction}       & TEXT         & NN         & 医師からの指示\\ \hline
+\code{height}                   & DECIMAL(5,2) & NN         & 身長（cm）\\ \hline
+\code{weight}                   & DECIMAL(5,2) & NN         & 体重（kg）\\ \hline
+\code{systolic_blood_pressure}  & INTEGER      & NN         & 最高血圧（mmHg）\\ \hline
+\code{diastolic_blood_pressure} & INTEGER      & NN         & 最低血圧（mmHg）\\ \hline
+\code{waist_circumference}      & DECIMAL(5,2) & --         & 腹囲（cm）\\ \hline
+\code{fasting_blood_glucose}    & DECIMAL(5,2) & --         & 空腹時血糖値\\ \hline
+\code{hba1c}                    & DECIMAL(4,2) & --         & HbA1c（\%）\\ \hline
+\code{ldl_cholesterol}          & INTEGER      & --         & LDLコレステロール\\ \hline
+\code{hdl_cholesterol}          & INTEGER      & --         & HDLコレステロール\\ \hline
+\code{triglycerides}            & INTEGER      & --         & 中性脂肪\\ \hline
+\code{ast}                      & INTEGER      & --         & AST\\ \hline
+\code{alt}                      & INTEGER      & --         & ALT\\ \hline
 }
 
 \subsection{健康情報管理}
 
 \DBTable{weight\_records（体重情報）}{
-    \code{weight_record_id} & INTEGER      & PK, NN, AI & 体重記録ID\\ \hline
-    \code{account_id}       & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
-    \code{weight}           & DECIMAL(5,2) & NN, CHECK  & 体重（kg）\\
-                            &              &            & CHECK（0より大きい）\\ \hline
-    \code{weight_date}      & DATE         & NN         & 体重を記録した日\\ \hline
+\code{weight_record_id} & INTEGER      & PK, NN, AI & 体重記録ID\\ \hline
+\code{account_id}       & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{weight}           & DECIMAL(5,2) & NN, CHECK  & 体重（kg）\\
+&              &            & CHECK（0より大きい）\\ \hline
+\code{weight_date}      & DATE         & NN         & 体重を記録した日\\ \hline
 }
 
 \DBTable{meal\_records（食事情報）}{
-    \code{meal_record_id} & INTEGER      & PK, NN, AI & 食事記録ID\\ \hline
-    \code{account_id}     & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
-    \code{meal_date}      & DATE         & NN         & 食事を記録した日\\ \hline
-    \code{meal_content}   & DECIMAL(5,2) & NN         & 1日に食べたもの\\ \hline
-    \code{calories}       & DECIMAL(7,2) & --         & 1日の摂取カロリー（kcal）\\ \hline
-    \code{protein}        & DECIMAL(6,2) & --         & たんぱく質（g）\\ \hline
-    \code{fat}            & DECIMAL(6,2) & --         & 脂質（g）\\ \hline
-    \code{carbohydrates}  & DECIMAL(6,2) & --         & 炭水化物（g）\\ \hline
+\code{meal_record_id} & INTEGER      & PK, NN, AI & 食事記録ID\\ \hline
+\code{account_id}     & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{meal_date}      & DATE         & NN         & 食事を記録した日\\ \hline
+\code{meal_content}   & DECIMAL(5,2) & NN         & 1日に食べたもの\\ \hline
+\code{calories}       & DECIMAL(7,2) & --         & 1日の摂取カロリー（kcal）\\ \hline
+\code{protein}        & DECIMAL(6,2) & --         & たんぱく質（g）\\ \hline
+\code{fat}            & DECIMAL(6,2) & --         & 脂質（g）\\ \hline
+\code{carbohydrates}  & DECIMAL(6,2) & --         & 炭水化物（g）\\ \hline
 }
 
 \DBTable{sleep\_records（睡眠情報）}{
-    \code{sleep_record_id} & INTEGER      & PK, NN, AI & 睡眠記録ID\\ \hline
-    \code{account_id}      & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
-    \code{sleep_date}      & DATE         & NN         & 睡眠を記録した日\\ \hline
-    \code{sleep_duration}  & DECIMAL(4,2) & NN, CHECK  & 睡眠時間（時間）\\
-                           &              &            & CHECK（0以上24以下）\\ \hline
+\code{sleep_record_id} & INTEGER      & PK, NN, AI & 睡眠記録ID\\ \hline
+\code{account_id}      & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{sleep_date}      & DATE         & NN         & 睡眠を記録した日\\ \hline
+\code{sleep_duration}  & DECIMAL(4,2) & NN, CHECK  & 睡眠時間（時間）\\
+&              &            & CHECK（0以上24以下）\\ \hline
 }
 
 \DBTable{exercise\_records（運動情報）}{
-    \code{exercise_record_id} & INTEGER      & PK, NN, AI & 運動記録ID\\ \hline
-    \code{account_id}         & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
-    \code{exercise_date}      & DATE         & NN         & 運動を記録した日\\ \hline
-    \code{exercise_content}   & TEXT         & NN         & 一日に行った運動内容\\ \hline
-    \code{exercise_duration}  & INTEGER      & NN, CHECK  & 運動時間（分）\\
-                              &              &            & CHECK（0より大きい）\\ \hline
-    \code{calories_burned}    & DECIMAL(7,2) & NN, CHECK  & 1日の推定消費カロリー（kcal）\\
-                              &              &            & CHECK（0より大きい）\\ \hline
+\code{exercise_record_id} & INTEGER      & PK, NN, AI & 運動記録ID\\ \hline
+\code{account_id}         & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{exercise_date}      & DATE         & NN         & 運動を記録した日\\ \hline
+\code{exercise_content}   & TEXT         & NN         & 一日に行った運動内容\\ \hline
+\code{exercise_duration}  & INTEGER      & NN, CHECK  & 運動時間（分）\\
+&              &            & CHECK（0より大きい）\\ \hline
+\code{calories_burned}    & DECIMAL(7,2) & NN, CHECK  & 1日の推定消費カロリー（kcal）\\
+&              &            & CHECK（0より大きい）\\ \hline
 }
 
 \subsection{目標・タスク管理}
 
 \DBTable{health\_goals（目標情報）}{
-    \code{account_id}   & INTEGER & PK, FK, NN & 内部管理用のユーザーID\\ \hline
-    \code{goal_content} & TEXT    & NN         & 長期目標の内容\\ \hline
-    \code{start_date}   & DATE    & NN         & 目標開始日\\ \hline
-    \code{end_date}     & DATE    & NN         & 目標達成期限\\ \hline
+\code{account_id}   & INTEGER & PK, FK, NN & 内部管理用のユーザーID\\ \hline
+\code{goal_content} & TEXT    & NN         & 長期目標の内容\\ \hline
+\code{start_date}   & DATE    & NN         & 目標開始日\\ \hline
+\code{end_date}     & DATE    & NN         & 目標達成期限\\ \hline
 }
 
 \DBTable{daily\_tasks（タスク情報）}{
-    \code{task_id}       & INTEGER     & PK, NN, AI    & タスクID\\ \hline
-    \code{account_id}    & INTEGER     & FK, NN        & 内部管理用のユーザーID\\ \hline
-    \code{task_date}     & DATE        & NN            & タスクを設定した日\\ \hline
-    \code{task_category} & VARCHAR(20) & NN, CHECK     & タスクの種類\\
-                         &             &               & CHECK（meal, sleep, exercise）\\ \hline
-    \code{task_content}  & TEXT        & NN            & タスクの内容\\ \hline
-    \code{is_completed}  & BOOLEAN     & NN, DF        & 達成したかどうか\\
-                         &             &               & DF = FALSE（未達成）\\ \hline
+\code{task_id}       & INTEGER     & PK, NN, AI    & タスクID\\ \hline
+\code{account_id}    & INTEGER     & FK, NN        & 内部管理用のユーザーID\\ \hline
+\code{task_date}     & DATE        & NN            & タスクを設定した日\\ \hline
+\code{task_category} & VARCHAR(20) & NN, CHECK     & タスクの種類\\
+&             &               & CHECK（meal, sleep, exercise）\\ \hline
+\code{task_content}  & TEXT        & NN            & タスクの内容\\ \hline
+\code{is_completed}  & BOOLEAN     & NN, DF        & 達成したかどうか\\
+&             &               & DF = FALSE（未達成）\\ \hline
 }
 
 \DBTable{monthly\_task\_summaries（月間タスク達成情報）}{
-    \code{account_id}               & INTEGER & PK, FK, NN    & 内部管理用のユーザーID\\ \hline
-    \code{target_month}             & DATE    & PK, NN        & 集計対象月（月初の日付）\\ \hline
-    \code{meal_completed_count}     & INTEGER & NN, DF, CHECK & 食事タスクの達成数\\
-                                    &         &               & DF = 0, CHECK（0以上）\\ \hline
-    \code{meal_task_count}          & INTEGER & NN, DF, CHECK & 食事タスクの設定数\\
-                                    &         &               & DF = 0, CHECK（0以上）\\ \hline
-    \code{sleep_completed_count}    & INTEGER & NN, DF, CHECK & 睡眠タスクの達成数\\
-                                    &         &               & DF = 0, CHECK（0以上）\\ \hline
-    \code{sleep_task_count}         & INTEGER & NN, DF, CHECK & 睡眠タスクの設定数\\
-                                    &         &               & DF = 0, CHECK（0以上）\\ \hline
-    \code{exercise_completed_count} & INTEGER & NN, DF, CHECK & 運動タスクの達成数\\
-                                    &         &               & DF = 0, CHECK（0以上）\\ \hline
-    \code{exercise_task_count}      & INTEGER & NN, DF, CHECK & 運動タスクの設定数\\
-                                    &         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{account_id}               & INTEGER & PK, FK, NN    & 内部管理用のユーザーID\\ \hline
+\code{target_month}             & DATE    & PK, NN        & 集計対象月（月初の日付）\\ \hline
+\code{meal_completed_count}     & INTEGER & NN, DF, CHECK & 食事タスクの達成数\\
+&         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{meal_task_count}          & INTEGER & NN, DF, CHECK & 食事タスクの設定数\\
+&         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{sleep_completed_count}    & INTEGER & NN, DF, CHECK & 睡眠タスクの達成数\\
+&         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{sleep_task_count}         & INTEGER & NN, DF, CHECK & 睡眠タスクの設定数\\
+&         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{exercise_completed_count} & INTEGER & NN, DF, CHECK & 運動タスクの達成数\\
+&         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{exercise_task_count}      & INTEGER & NN, DF, CHECK & 運動タスクの設定数\\
+&         &               & DF = 0, CHECK（0以上）\\ \hline
 }
 
 \subsection{ペット管理}
 
 \DBTable{pet\_types（ペット種類・形態情報）}{
-    \code{pet_type_name} & VARCHAR(50) & PK, NN         & ペットの種類名\\ \hline
-    \code{form_number}   & INTEGER     & PK, NN, CHECK  & 進化段階\\
-                         &             &                & CHECK（-1以上2以下）\\ \hline
-    \code{form_name}     & VARCHAR(50) & NN             & 形態名\\ \hline
-    \code{description}   & TEXT        & --             & ペットの説明\\ \hline
+\code{pet_type_name} & VARCHAR(50) & PK, NN         & ペットの種類名\\ \hline
+\code{form_number}   & INTEGER     & PK, NN, CHECK  & 進化段階\\
+&             &                & CHECK（-1以上2以下）\\ \hline
+\code{form_name}     & VARCHAR(50) & NN             & 形態名\\ \hline
+\code{description}   & TEXT        & --             & ペットの説明\\ \hline
 }
 
 \DBTable{user\_pets（個人用ペット情報）}{
-    \code{pet_id}            & INTEGER     & PK, NN, AI    & ペットID\\ \hline
-    \code{account_id}        & INTEGER     & FK, NN        & 内部管理用のユーザーID\\ \hline
-    \code{pet_type_name}     & VARCHAR(50) & FK, NN        & ペットの種類名\\ \hline
-    \code{form_number}       & INTEGER     & FK, NN        & 現在の進化段階\\ \hline
-    \code{pet_name}          & VARCHAR(50) & NN            & ペットの名前\\ \hline
-    \code{level}             & INTEGER     & NN, DF, CHECK & ペットのレベル\\
-                             &             &               & DF = 1, CHECK（-5以上15以下）\\ \hline
-    \code{experience_points} & INTEGER     & NN, DF, CHECK & 現在の経験値\\
-                             &             &               & DF = 0, CHECK（0以上）\\ \hline
-    \code{birthday}          & DATE        & NN, DF        & ペットが誕生した日\\
-                             &             &               & DF = CURRENT\_DATE\\ \hline
-    \code{is_current}        & BOOLEAN     & NN, DF        & 現在育てているペットか\\
-                             &             &               & DF = TRUE（現在育てているペットである）\\ \hline
+\code{pet_id}            & INTEGER     & PK, NN, AI    & ペットID\\ \hline
+\code{account_id}        & INTEGER     & FK, NN        & 内部管理用のユーザーID\\ \hline
+\code{pet_type_name}     & VARCHAR(50) & FK, NN        & ペットの種類名\\ \hline
+\code{form_number}       & INTEGER     & FK, NN        & 現在の進化段階\\ \hline
+\code{pet_name}          & VARCHAR(50) & NN            & ペットの名前\\ \hline
+\code{level}             & INTEGER     & NN, DF, CHECK & ペットのレベル\\
+&             &               & DF = 1, CHECK（-5以上15以下）\\ \hline
+\code{experience_points} & INTEGER     & NN, DF, CHECK & 現在の経験値\\
+&             &               & DF = 0, CHECK（0以上）\\ \hline
+\code{birthday}          & DATE        & NN, DF        & ペットが誕生した日\\
+&             &               & DF = CURRENT\_DATE\\ \hline
+\code{is_current}        & BOOLEAN     & NN, DF        & 現在育てているペットか\\
+&             &               & DF = TRUE（現在育てているペットである）\\ \hline
 }
 
 \DBTable{company\_pets（企業共有ペット情報）}{
-    \code{pet_id}            & INTEGER     & PK, NN, AI    & ペットID\\ \hline
-    \code{company_id}        & VARCHAR(50) & FK, NN        & 企業コード\\ \hline
-    \code{pet_type_name}     & VARCHAR(50) & FK, NN        & ペットの種類名\\ \hline
-    \code{form_number}       & INTEGER     & FK, NN        & 現在の進化段階\\ \hline
-    \code{pet_name}          & VARCHAR(50) & NN            & ペットの名前\\ \hline
-    \code{level}             & INTEGER     & NN, DF, CHECK & ペットのレベル\\
-                             &             &               & DF = 1, CHECK（-5以上15以下）\\ \hline
-    \code{experience_points} & INTEGER     & NN, DF, CHECK & 現在の経験値\\
-                             &             &               & DF = 0, CHECK（0以上）\\ \hline
-    \code{birthday}          & DATE        & NN, DF        & ペットが誕生した日\\
-                             &             &               & DF = CURRENT\_DATE\\ \hline
-    \code{is_current}        & BOOLEAN     & NN, DF        & 現在育てているペットか\\
-                             &             &               & DF = TRUE（現在育てているペットである）\\ \hline
+\code{pet_id}            & INTEGER     & PK, NN, AI    & ペットID\\ \hline
+\code{company_id}        & VARCHAR(50) & FK, NN        & 企業コード\\ \hline
+\code{pet_type_name}     & VARCHAR(50) & FK, NN        & ペットの種類名\\ \hline
+\code{form_number}       & INTEGER     & FK, NN        & 現在の進化段階\\ \hline
+\code{pet_name}          & VARCHAR(50) & NN            & ペットの名前\\ \hline
+\code{level}             & INTEGER     & NN, DF, CHECK & ペットのレベル\\
+&             &               & DF = 1, CHECK（-5以上15以下）\\ \hline
+\code{experience_points} & INTEGER     & NN, DF, CHECK & 現在の経験値\\
+&             &               & DF = 0, CHECK（0以上）\\ \hline
+\code{birthday}          & DATE        & NN, DF        & ペットが誕生した日\\
+&             &               & DF = CURRENT\_DATE\\ \hline
+\code{is_current}        & BOOLEAN     & NN, DF        & 現在育てているペットか\\
+&             &               & DF = TRUE（現在育てているペットである）\\ \hline
 }
 
 \subsection{外部キー・複合キーの補足}
 \begin{itemize}[leftmargin=2em]
-  \item \code{users.company_id} 、\code{company_pets.company_id}は \code{companies.company_id} を参照する。
-  \item \code{password_reset_tokens.account_id} 、 \code{user_profiles.account_id} 、\code{weight_records.account_id}、
-        \code{meal_records.account_id}、\code{sleep_records.account_id}、\code{exercise_records.account_id}、
-        \code{health_goals.account_id}、\code{daily_tasks.account_id}、\code{monthly_task_summaries.account_id}、
-        \code{user_pets.account_id}は \code{users.account_id} を参照する。
-  \item \code{user_pets} と \code{company_pets} の \code{pet_type_name} と \code{form_number} は、\code{pet_types} の複合主キーを参照する。
-  \item \code{users} の \code{company_id} と \code{user_id} は複合UNIQUE制約。
-  \item \code{weight_records} の \code{account_id} と \code{weight_date}を組み合わせた複合UNIQUE制約。
-  \item \code{meal_records} の \code{account_id} と \code{meal_date}を組み合わせた複合UNIQUE制約。
-  \item \code{sleep_records} の \code{account_id} と \code{sleep_date}を組み合わせた複合UNIQUE制約。
-  \item \code{exercise_records} の \code{account_id} と \code{exercise_date}を組み合わせた複合UNIQUE制約。
-  \item \code{daily_tasks} は \code{account_id}、\code{task_date}、\code{task_category} の3カラムで複合UNIQUE制約。
-  \item \code{monthly_task_summaries} は \code{account_id} と \code{target_month} の複合主キー。
-  \item \code{pet_types} は \code{pet_type_name} と \code{form_number} の複合主キー。
+\item \code{users.company_id} 、\code{company_pets.company_id}は \code{companies.company_id} を参照する。
+\item \code{password_reset_tokens.account_id} 、 \code{user_profiles.account_id} 、\code{weight_records.account_id}、
+\code{meal_records.account_id}、\code{sleep_records.account_id}、\code{exercise_records.account_id}、
+\code{health_goals.account_id}、\code{daily_tasks.account_id}、\code{monthly_task_summaries.account_id}、
+\code{user_pets.account_id}は \code{users.account_id} を参照する。
+\item \code{user_pets} と \code{company_pets} の \code{pet_type_name} と \code{form_number} は、\code{pet_types} の複合主キーを参照する。
+\item \code{users} の \code{company_id} と \code{user_id} は複合UNIQUE制約。
+\item \code{weight_records} の \code{account_id} と \code{weight_date}を組み合わせた複合UNIQUE制約。
+\item \code{meal_records} の \code{account_id} と \code{meal_date}を組み合わせた複合UNIQUE制約。
+\item \code{sleep_records} の \code{account_id} と \code{sleep_date}を組み合わせた複合UNIQUE制約。
+\item \code{exercise_records} の \code{account_id} と \code{exercise_date}を組み合わせた複合UNIQUE制約。
+\item \code{daily_tasks} は \code{account_id}、\code{task_date}、\code{task_category} の3カラムで複合UNIQUE制約。
+\item \code{monthly_task_summaries} は \code{account_id} と \code{target_month} の複合主キー。
+\item \code{pet_types} は \code{pet_type_name} と \code{form_number} の複合主キー。
 \end{itemize}
 
 
@@ -1187,10 +1188,10 @@ Webサーバーはデータベースサーバに格納されている情報を�
 様々な情報を提供する。
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Gemini_Generated_Image_ozjf6sozjf6sozjf.jpeg}
-    \caption{ネットワーク設計}
-    \label{fig:2}
+\centering
+\includegraphics[width=0.8\linewidth]{Gemini_Generated_Image_ozjf6sozjf6sozjf.jpeg}
+\caption{ネットワーク設計}
+\label{fig:2}
 \end{figure}
 
 \end{document}
