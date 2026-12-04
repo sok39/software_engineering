@@ -186,4 +186,45 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 個人別の達成履歴を公開しません。
 \end{enumerate}
 
+\section{動作環境}
+\subsection{ソフトウェア構成}
+本システムにおけるソフトウェアの構成を表\ref{tab:operating-env}に示す。
+\begin{table}[H]
+  \centering
+  \caption{動作環境}
+  \label{tab:operating-env}
+  \begin{tabular}{|l|l|}
+    \hline
+    \multicolumn{1}{|c|}{項目} & \multicolumn{1}{c|}{ソフトウェア} \\ \hline
+    メインサーバ     & Ubuntu Server 24.04 LTS \\
+    データサーバ     & MySQL 8.4 LTS \\
+    APサーバ         & Uvicorn \\
+    Webサーバ        & Nginx \\
+    バックエンド     & FastAPI，Python 3.12 \\
+    フロントエンド   & HTML・CSS・JavaScript \\
+    管理者用端末     & Windows 11 \\
+    利用者用端末     & Android，iOS \\
+  \end{tabular}
+\end{table}
+
+\section{開発環境}
+本システムの開発環境構成を表\ref{}に示す。
+\begin{table}[H]
+  \centering
+  \caption{開発環境}
+  \label{tab:development-env}
+  \begin{tabular}{|l|l|p{6.5cm}|}
+    \hline
+    \multicolumn{1}{|c|}{項目} & \multicolumn{1}{c|}{詳細} & \multicolumn{1}{c|}{備考} \\ \hline
+    OS                           & Windows 11                    & 開発用PCのOS \\ \hline
+    IDE                          & Visual Studio Code            & プログラム開発に使用 \\ \hline
+    バージョン管理               & Git，GitHub                   & ソースコード管理 \\ \hline
+    プログラミング言語           & Python 3.12，SQL，JavaScript  & サーバ処理，DB操作，画面の動作の作成 \\ \hline
+    データベース                 & MySQL 8.4 LTS                 & データの保存および確認 \\ \hline
+    メールAPI                    & smtplib（Gmail SMTP経由）     & メール送信機能に使用 \\ \hline
+    フロントエンドフレームワーク & Bootstrap 5                   & スマートフォン対応のレイアウト \\ \hline
+    DBドライバ                   & PyMySQL                       & データベース接続 \\ \hline
+  \end{tabular}
+\end{table}
+
 \end{document}
