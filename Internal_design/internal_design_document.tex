@@ -186,6 +186,199 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 個人別の達成履歴を公開しません。
 \end{enumerate}
 
+\section{コーディング既約}
+  \subsection{Python}
+  \begin{itemize}
+    \item インデントにはスペース4つを使用する。(タブ(Tab)キーは使用しない)
+    \item クラス名にはパスカルケースを使用する。(例:SampleClass)%単語の最初が大文字(パスカルケース)
+    \item 関数名、メソッド名、変数名にはスネークケースを利用する。(例:sample\_function)%小文字、単語はアンダースコアでつなぐ(スネークケース)
+    \item 定数名はすべて大文字で記載、単語間はアンダースコアで区切るアッパースネークケースを使用する。(例:MAX_VALUE)
+    \item コメントアウトは \# またはトリプルクォート(\texttt{"""})を使用する。コメントは適切にコードの説明を記述する。
+    \item ファイル名(モジュール名)はスネークケースを使用する。(sample_module.py)
+    \item 例外処理はtry-exceptを用い、例外を捕捉せず無視する記述は避ける。(except: pass)%pass(何もせずに無視)の処理は使わないでほしい
+    \item 演算子の前後にはスペースを入れる。(例: a\ +\ b)
+    \item 未使用のインポート(import)は削除する。
+    \item ログ出力には標準のloggingライブラリ等を使用して、ログレベル(DEBUG,INFO,WARN,ERROR)およびログ形式([YYYY-MM-DD HH:mm:ss] [LEVEL] Message)を統一する。%実際には[2026-08-16 18:26:32][INFO] ユーザー登録処理を開始します のような感じ
+  \end{itemize}
+
+  \subsection{HTML}
+  \begin{itemize}
+    \item 文字コードは原則としてUTF-8を指定(<meta charset="UTF-8">)、<!DOCTYPE html> を明示的に記述する。
+    \item インデントにはスペース(2つまたは4つ)を使用、ネスト構造がわかりやすくなるようにそろえる。
+    \item HTML5を使用し、意味のあるセマンティックな要素( <header>, <main>, <nav>, <section>, <article>, <footer> など)を適切に使用する。
+    \item 属性値は原則としてダブルクォーテーション(")で囲む。(例: <div class="container">)
+    \item ユーザーにゅりょくや動的な文字を出力する際には、XSS対策のために適切にエスケープ処理を行う。
+    \item コメントアウトは <!-- コメント --> を使用、構造の区切りや意図を適切に記述する。
+    \item スタイル(CSS)およびスクリプト(JavaScript)は原則として外部ファイルに分離し、インライン記述は最小限にとどめる。
+    \item 画像( <img> )には代替テキスト( alt 属性)を原則記述する。(装飾目的で意味を持たないなら alt="" とする)
+  \end{itemize}
+
+  \subsection{CSS}
+  \begin{itemize}
+    \item インデントにはスペース(2つまたは4つ)を使用、階層やブロックを見やすくそろえる。
+    \item セレクタは原則として1行に1つ記述。
+    \item クラス名およびID名にはスネークケースを使用する。(例: main_container, submit_button)
+    \item コメントアウトは /* コメント */ を使用し、セクションの区切りや意図を適切に記述する。
+    \item プロパティは論理的なグループごとにまとめて記述する。(例: 配置・レイアウト \rightarrow サイズ・余白 \rightarrow 文字・装飾)
+    \item コロン(:)の後ろにはスペースを1つ入れ、行末にはセミコロン(;)を必ず記述する。(例: color: #333333;)
+    \item スタイルは原則として外部CSSファイル(.css)にまとめ、HTML内のインラインスタイル(style="...")は最小限にとどめる。
+    \item 色の指定は、プロジェクトで定めたカラー変数やHEX表記などで統一する。(例: #333333)
+  \end{itemize}
+
+  \subsection{JavaScript}
+  \begin{itemize}
+    \item インデントにはスペース(2つまたは4つ)を使用、階層やブロックを揃える。
+    \item 変数宣言には count または let を使用し、 varは使用しない。(再代入しない値は原則として count を使用する)
+    \item 変数名および関数名にはキャメルケースを使用する。(例: userName, toggleVisibility)
+    \item 定数名にはアッパースネークケースを使用する。(例: MAX_COUNT)
+    \item コメントアウトは // または /* */ を使用し、処理の意図を適切に記述する。
+    \item ES6+ の構文を積極的に活用し、文字列結合にはテンプレートリテラルやアロー関数を適宜使用する。(例: `Hello, \${userName}`やcount handleClick = () => {...};)
+    \item 文の末尾にはセミコロン(;)を必ず記述する。
+    \item 演算子の前後およびカンマ(,)の後ろにはスペースを入れる。(例: a + b や func(x, y))
+    \item 厳密等価演算子( === または !== )を使用、 == や != の使用は原則避ける。
+    \item 括弧のスタイルは、開き括弧 { を同じ行に記述し、閉じ括弧 } を新しい行に記述する。
+    \item 非同期処理( fetch や Promise )は async/await と try-catch を用いてエラーハンドリングを適切に行う。
+    \item 規模が大きくなるスクリプトや機能単位のロジックはモジュール化する。( import / export やファイル分割 )
+    \item ログ出力を行う場合はログレベル(DEBUG, INFO, WARN, ERROR )を意識し、必要に応じて形式や出力ルールを統一する。
+  \end{itemize}
+
+  \subsection{SQL}
+  \begin{itemize}
+    \item インデントにはスペース(2つまたは4つ)を使用、句やカラム定義、条件式を見やすくそろえる。
+    \item SQLキーワード(SELECTやFROM)は原則としてすべて大文字で記述する。
+    \item テーブル名、カラム名、インデックス名などは原則小文字のスネークケースを使用する。(例: users, user_id)
+    \item データ型は用途に合わせて選択し、必要な長さや精度を明示する。(例: VARCHAR(255))
+    \item 主キー(PRYMARY KEY)、外部キー(FOREIGN KEY)、NOT NULL、DEFAULTなどの制約を適切に指定する。
+    \item コメントアウトは -- (行コメント) または /* ... */ (ブロックコメント)を使用、テーブルやクエリの意図を適切に記述する。
+    \item スキーマ定義 (DDL: CREATE TABLE など)は原則としてファイルを分けて管理する。
+    \item アプリケーションコードや本番クエリでは SELECT * を避け、必要なカラム名を明示的に指定する。
+    \item データの更新・削除 ( UPDATE, DELETE ) を行う際は、意図しない全件更新・全件削除を防ぐため WHERE 句の条件を慎重に指定する。
+    \item 文字コードや照合順序(例: utf8mb4 )はシステム全体で統一する。
+  \end{itemize}
+
+  \subsection{一般}
+  %セキュリティ、機密情報に関するルールを追記しておく
+  \begin{itemize}
+    \item 名称変更時の影響範囲の更新：ファイル名、クラス名、関数名、変数名、テーブル名などを変更する場合、関連する参照箇所やドキュメント・テストも漏れなく更新する。
+    \item バージョン管理の徹底：ソースコードや設定ファイルはGitなどのバージョン管理ツールにより管理し、機能追加や修正の際にはわかりやすいコミットメッセージを残す。
+    \item テストと動作確認の実施：コード変更後は単体テストや画面・APIの動作確認を行い、既存の機能に影響が出てないか確認する。(プルリクエスト/レビューを経てからマージするのが原則)
+    \item エラー対応と情報秘匿：ユーザーにはわかりやすく安全なメッセージを表示し、詳細な原因はログに記録。またパスワード、APIキー、秘密鍵、個人情報などの機密情報をソースコードやリポジトリに直接記述しない。
+    \item 可読性と保守性の重視：処理の意図が伝わりやすい命名や適切なコメントを行い、重複コードや不要な記述・コメントアウトの放置を避ける。
+  \end{itemize}
+
+  \subsection{コーディングスタイル}
+  本システムのコーディングスタイルについて表\ref{coding_style}に示す。
+
+  \begin{table}[H]
+    \centering
+    \label{coding_syale}
+    \caption{コーディングスタイル}
+    \begin{tabular}{|c|c|}
+        \hline
+        項目 & スタイル \\
+        \hline \\
+        \hline
+        インデント方法 & スぺ―ス4つ(Python/HTML/CSS/JS/SQL)または2つ \\
+        \hline
+        クラス名 & パスカルケース(例: SampleClass) \\
+        \hline
+        関数名・メソッド名・変数名 & \makecell{Python/SQLはスネークケース(例: sample_func) \\ JavaScriptはキャメルケース(例: sampleFunc)} \\
+        \hline
+        定数名 & すべて大文字、単語はアンダースコアでつなぐ(例: MAX_VALUE) \\
+        \hline
+        コメント形式 & \makecell{Python:\#または"""...""" \\ HTML: <!-- ... --> \\ CSS/JS/SQL: /* ... */ または // (--)} \\
+        \hline
+        ファイル名 & 小文字のスネークケース(例: sample_module.py) \\
+        \hline
+        \makecell{改行制限 \\ (1行の文字数)} & 80から100文字以内を推奨、最大120文字まで許容 \\
+        \hline
+        演算子・区切りのスペース & 演算子の前後およびカンマ(,)の後ろにスペースを入れる(例: a + b) \\
+        \hline
+        条件分岐の省略記法 & 単純な条件分岐に限り使用可能(Pythonの x = a if cond else b や JSの const x = cond ? a : b) \\
+        \hline
+        ログ形式 & [YYYY-MM-DD HH:mm:ss] [LEVEL] Message \\
+        \hline
+    \end{tabular}
+\end{table}
+
+  \subsection{ログ既約}
+  本システムを開発する際のログ既約を以下に示す。
+  まずログの出力を表\ref{log}に示す。
+
+  \begin{table}[H]
+    \centering
+    \label{log}
+    \caption{ログの種類}
+    \begin{tabular}{|c|c|}
+      \hline
+      ログ名 & 説明 \\
+      \hline \\
+      \hline
+      エラーログ & 処理の失敗や例外・システムエラー発生時に出力するログ \\
+      \hline
+      稼働ログ & アプリケーションやサービスの起動・停止・状態変化などを通知するログ \\
+      \hline
+      トレースログ & 処理の実行経路や関数・モジュールの通貨を追跡するためのログ \\
+      \hline
+      デバッグログ & 開発調査時に変数や処理詳細などの原因追跡のための情報を出力するログ \\
+      \hline
+      アクセスログ & リクエスト受信やログイン・ログアウトなどのアクセスを記録を残すログ \\
+      \hline
+      操作ログ & 利用者が実行した重要な操作(登録・更新・削除など)を記録するログ \\
+      \hline
+    \end{tabular}
+  \end{table}
+
+  次にログの出力レベルを表\ref{revel}に示す。
+
+  \begin{table}[H]
+    \centering
+    \label{revel}
+    \caption{ログレベル}
+    \begin{tabular}{|c|c|}
+      \hline
+      出力レベル & 説明 \\
+      \hline \\
+      \hline
+      FATAL/CRITICAL & システム停止や重大な障害など、継続が困難な致命的エラーの発生 \\
+      \hline
+      ERROR & エラーが発生し当該処理が失敗した場合、システム全体は継続が可能 \\
+      \hline
+      WARNING(WARN) & 直ちに故障ではないが注意や対応が必要な状態・想定外の入力などがある場合 \\
+      \hline
+      INFO & 正常系の主要な処理経過、起動・停止、ログインや重要操作などの証跡を残す \\
+      \hline
+      DEBUG & 開発中や不具合調査時に詳細な変数・リクエスト内容を確認する場合 \\
+      \hline
+    \end{tabular}
+  \end{table}
+
+  ログの種類ごとにsy通録する主なレベルを以下の表\ref{log_to_revel}に示す。
+
+  \begin{table}[H]
+    \centering
+    \label{log_to_revel}
+    \caption{ログの種類ごとのレベル}
+    \begin{tabular}{|c|c|c|c|c|}
+      \hline
+      ログの種類 & FATAL/CRITICAL & ERROR & WARNING & INFO &DEBUG \\
+      \hline \\
+      \hline
+      エラーログ & 〇 & 〇 & ー & ー & ー \\
+      \hline
+      稼働ログ & 〇 & 〇 & 〇 & 〇 & ー \\
+      \hline
+      トレースログ & ー & ー & ー & ー & 〇 \\
+      \hline
+      デバッグログ & ー & ー & ー & ー & 〇 \\
+      \hline
+      アクセスログ & ー & ー & 〇 & 〇 & 〇 \\
+      \hline
+      操作ログ & ー & ー & 〇 & 〇 & 〇 \\
+      \hline
+    \end{tabular}
+  \end{table}
+
 \section{動作環境}
 \subsection{ソフトウェア構成}
 本システムにおけるソフトウェアの構成を表\ref{tab:operating-env}に示す。
