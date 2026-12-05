@@ -1061,7 +1061,7 @@ Amazon\ CloudWatch\ Logsによりエラーログや
 \code{meal_record_id} & INTEGER      & PK, NN, AI & 食事記録ID\\ \hline
 \code{account_id}     & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
 \code{meal_date}      & DATE         & NN         & 食事を記録した日\\ \hline
-\code{meal_content}   & DECIMAL(5,2) & NN         & 1日に食べたもの\\ \hline
+\code{meal_content}   & TEXT         & NN         & 1日に食べたもの\\ \hline
 \code{calories}       & DECIMAL(7,2) & --         & 1日の摂取カロリー（kcal）\\ \hline
 \code{protein}        & DECIMAL(6,2) & --         & たんぱく質（g）\\ \hline
 \code{fat}            & DECIMAL(6,2) & --         & 脂質（g）\\ \hline
