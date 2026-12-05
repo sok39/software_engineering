@@ -1,6 +1,6 @@
 \documentclass[uplatex,dvipdfmx]{jlreq}
 %\documentclass{jlreq}
-\usepackage{amsmath,amssymb, listings, graphicx, float, hyperref, subcaption}
+\usepackage{amsmath,amssymb, listings, graphicx, float, hyperref, subcaption, makecell}
 
 \lstset{
   frame=single,
@@ -152,7 +152,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
   \item 一人が一日に獲得できる経験値は最大25点とし、累計経験値の下限は0点とします。
 \end{itemize}
 
-対象項目の目標達成は、企業共有ペットの成長に用いる
+対象項目の目標達成は、企業共有ペットの成長に用いる。
 達成人数にも反映します。
 
 \item \textbf{個人用ペット育成機能}
@@ -275,9 +275,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
     \caption{コーディングスタイル}
     \begin{tabular}{|c|c|}
         \hline
-        項目 & スタイル \\
-        \hline \\
-        \hline
+        項目 & スタイル \\ \hline
         インデント方法 & スぺ―ス4つ(Python/HTML/CSS/JS/SQL)または2つ \\
         \hline
         クラス名 & パスカルケース(例: SampleClass) \\
@@ -419,5 +417,82 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
     DBドライバ                   & PyMySQL                       & データベース接続 \\ \hline
   \end{tabular}
 \end{table}
+
+\section{モジュール設計}
+
+\section{API設計}
+\subsection{健康診断結果読み取り}
+
+POST /health-checkup/analysis
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|l|} \hline
+    Request & image (file) \\ \hline
+    Response & extracted\_health\_data (dict) \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{食事画像読み取り}
+
+POST /meal/image-analysis
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|l|} \hline
+    Request & image (file) \\ \hline
+    Response & extracted\_meal\_text (str) \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{食事内容分析}
+
+POST /meal/analysis
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|l|} \hline
+    Request & meal\_data (str) \\ \hline
+    Response & estimated\_calories (float), pfc\_balance (dict) \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{長期目標提案}
+
+POST /goal/suggestion
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|l|} \hline
+    Request & profile\_data (dict), user\_preferences (dict) \\ \hline
+    Response & goal\_candidates (list) \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{食事メニュー提案}
+
+POST /meal/suggestion
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|l|} \hline
+    Request & profile\_data (dict), goal\_data (str), chat\_message (str) \\ \hline
+    Response & suggested\_menu (str), daily\_task (str) \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{運動メニュー提案}
+
+POST /exercise/suggestion
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|l|} \hline
+    Request & profile\_data (dict), exercise\_experience (str), goal\_data (str), chat\_message (str) \\ \hline
+    Response & suggested\_menu (str), daily\_task (str) \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{データベース設計}
 
 \end{document}
