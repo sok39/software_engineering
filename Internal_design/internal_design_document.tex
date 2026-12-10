@@ -1,6 +1,7 @@
 \documentclass[uplatex,dvipdfmx]{jlreq}
 %\documentclass{jlreq}
 \usepackage{amsmath,amssymb, listings, graphicx, float, hyperref, subcaption, makecell}
+\usepackage[margin=17mm]{geometry}
 
 \lstset{
   frame=single,
@@ -192,9 +193,9 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
     \item インデントにはスペース4つを使用する。(タブ(Tab)キーは使用しない)
     \item クラス名にはパスカルケースを使用する。(例:SampleClass)%単語の最初が大文字(パスカルケース)
     \item 関数名、メソッド名、変数名にはスネークケースを利用する。(例:sample\_function)%小文字、単語はアンダースコアでつなぐ(スネークケース)
-    \item 定数名はすべて大文字で記載、単語間はアンダースコアで区切るアッパースネークケースを使用する。(例:MAX_VALUE)
+    \item 定数名はすべて大文字で記載、単語間はアンダースコアで区切るアッパースネークケースを使用する。(例:MAX\_VALUE)
     \item コメントアウトは \# またはトリプルクォート(\texttt{"""})を使用する。コメントは適切にコードの説明を記述する。
-    \item ファイル名(モジュール名)はスネークケースを使用する。(sample_module.py)
+    \item ファイル名(モジュール名)はスネークケースを使用する。(sample\_module.py)
     \item 例外処理はtry-exceptを用い、例外を捕捉せず無視する記述は避ける。(except: pass)%pass(何もせずに無視)の処理は使わないでほしい
     \item 演算子の前後にはスペースを入れる。(例: a\ +\ b)
     \item 未使用のインポート(import)は削除する。
@@ -217,12 +218,12 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
   \begin{itemize}
     \item インデントにはスペース(2つまたは4つ)を使用、階層やブロックを見やすくそろえる。
     \item セレクタは原則として1行に1つ記述。
-    \item クラス名およびID名にはスネークケースを使用する。(例: main_container, submit_button)
+    \item クラス名およびID名にはスネークケースを使用する。(例: main\_container, submit\_button)
     \item コメントアウトは /* コメント */ を使用し、セクションの区切りや意図を適切に記述する。
-    \item プロパティは論理的なグループごとにまとめて記述する。(例: 配置・レイアウト \rightarrow サイズ・余白 \rightarrow 文字・装飾)
-    \item コロン(:)の後ろにはスペースを1つ入れ、行末にはセミコロン(;)を必ず記述する。(例: color: #333333;)
+    \item プロパティは論理的なグループごとにまとめて記述する。(例: 配置・レイアウト $\rightarrow$ サイズ・余白 $\rightarrow$ 文字・装飾)
+    \item コロン(:)の後ろにはスペースを1つ入れ、行末にはセミコロン(;)を必ず記述する。(例: color: \#333333;)
     \item スタイルは原則として外部CSSファイル(.css)にまとめ、HTML内のインラインスタイル(style="...")は最小限にとどめる。
-    \item 色の指定は、プロジェクトで定めたカラー変数やHEX表記などで統一する。(例: #333333)
+    \item 色の指定は、プロジェクトで定めたカラー変数やHEX表記などで統一する。(例: \#333333)
   \end{itemize}
 
   \subsection{JavaScript}
@@ -230,7 +231,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
     \item インデントにはスペース(2つまたは4つ)を使用、階層やブロックを揃える。
     \item 変数宣言には count または let を使用し、 varは使用しない。(再代入しない値は原則として count を使用する)
     \item 変数名および関数名にはキャメルケースを使用する。(例: userName, toggleVisibility)
-    \item 定数名にはアッパースネークケースを使用する。(例: MAX_COUNT)
+    \item 定数名にはアッパースネークケースを使用する。(例: MAX\_COUNT)
     \item コメントアウトは // または /* */ を使用し、処理の意図を適切に記述する。
     \item ES6+ の構文を積極的に活用し、文字列結合にはテンプレートリテラルやアロー関数を適宜使用する。(例: `Hello, \${userName}`やcount handleClick = () => {...};)
     \item 文の末尾にはセミコロン(;)を必ず記述する。
@@ -246,7 +247,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
   \begin{itemize}
     \item インデントにはスペース(2つまたは4つ)を使用、句やカラム定義、条件式を見やすくそろえる。
     \item SQLキーワード(SELECTやFROM)は原則としてすべて大文字で記述する。
-    \item テーブル名、カラム名、インデックス名などは原則小文字のスネークケースを使用する。(例: users, user_id)
+    \item テーブル名、カラム名、インデックス名などは原則小文字のスネークケースを使用する。(例: users, user\_id)
     \item データ型は用途に合わせて選択し、必要な長さや精度を明示する。(例: VARCHAR(255))
     \item 主キー(PRYMARY KEY)、外部キー(FOREIGN KEY)、NOT NULL、DEFAULTなどの制約を適切に指定する。
     \item コメントアウトは -- (行コメント) または /* ... */ (ブロックコメント)を使用、テーブルやクエリの意図を適切に記述する。
@@ -271,22 +272,22 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 
   \begin{table}[H]
     \centering
-    \label{coding_syale}
+    \label{coding_style}
     \caption{コーディングスタイル}
-    \begin{tabular}{|c|c|}
+    \begin{tabular}{|c|p{0.60\linewidth}|}
         \hline
         項目 & スタイル \\ \hline
         インデント方法 & スぺ―ス4つ(Python/HTML/CSS/JS/SQL)または2つ \\
         \hline
         クラス名 & パスカルケース(例: SampleClass) \\
         \hline
-        関数名・メソッド名・変数名 & \makecell{Python/SQLはスネークケース(例: sample_func) \\ JavaScriptはキャメルケース(例: sampleFunc)} \\
+        関数名・メソッド名・変数名 & \makecell{Python/SQLはスネークケース(例: sample\_func) \\ JavaScriptはキャメルケース(例: sampleFunc)} \\
         \hline
-        定数名 & すべて大文字、単語はアンダースコアでつなぐ(例: MAX_VALUE) \\
+        定数名 & すべて大文字、単語はアンダースコアでつなぐ(例: MAX\_VALUE) \\
         \hline
         コメント形式 & \makecell{Python:\#または"""...""" \\ HTML: <!-- ... --> \\ CSS/JS/SQL: /* ... */ または // (--)} \\
         \hline
-        ファイル名 & 小文字のスネークケース(例: sample_module.py) \\
+        ファイル名 & 小文字のスネークケース(例: sample\_module.py) \\
         \hline
         \makecell{改行制限 \\ (1行の文字数)} & 80から100文字以内を推奨、最大120文字まで許容 \\
         \hline
@@ -357,7 +358,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
     \centering
     \label{log_to_revel}
     \caption{ログの種類ごとのレベル}
-    \begin{tabular}{|c|c|c|c|c|}
+    \begin{tabular}{|c|c|c|c|c|c|}
       \hline
       ログの種類 & FATAL/CRITICAL & ERROR & WARNING & INFO &DEBUG \\
       \hline \\
