@@ -420,6 +420,63 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 
 \section{モジュール設計}
 
+\subsection{モジュール一覧}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{center}
+\refstepcounter{table}表\thetable\quad モジュール一覧（1/2）\par\medskip
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|l|l|}\hline
+区分 & ID & モジュール名・ファイル名 & 概要 \\ \hline
+共通処理 & M0-01 & \shortstack[l]{ログイン\\{\small\ttfamily login.py}} & ログイン情報を照合し、利用者を認証する \\[3pt] \hline
+共通処理 & M0-02 & \shortstack[l]{ログアウト\\{\small\ttfamily logout.py}} & ログアウトし、ログイン状態を解除する \\[3pt] \hline
+共通処理 & M0-03 & \shortstack[l]{利用規約\\{\small\ttfamily accept\_terms.py}} & 利用規約への同意を記録する \\[3pt] \hline
+共通処理 & M0-04 & \shortstack[l]{パスワード設定・変更\\{\small\ttfamily change\_password.py}} & パスワードを設定・変更する \\[3pt] \hline
+共通処理 & M0-05 & \shortstack[l]{認証コード\\{\small\ttfamily verify\_code.py}} & 認証コードを送信し、入力されたコードを照合する \\[3pt] \hline
+共通処理 & M0-06 & \shortstack[l]{ペット図鑑\\{\small\ttfamily pet\_catalog.py}} & 育成したペットの成長履歴を図鑑形式で表示する \\[3pt] \hline
+共通処理 & M0-07 & \shortstack[l]{ペット成長\\{\small\ttfamily update\_personal\_pet.py}} & 経験値を計算し、個人用ペットの成長状態を更新する \\[3pt] \hline
+共通処理 & M0-08 & \shortstack[l]{企業ペット情報集計\\{\small\ttfamily company\_points.py}} & 社員の達成状況を集計し、企業ペットの成長に反映する \\[3pt] \hline
+共通処理 & M0-09 & \shortstack[l]{ホーム画面表示\\{\small\ttfamily display\_home.py}} & 利用者用または企業管理者用のホーム画面を表示する \\[3pt] \hline
+利用者 & M1-01 & \shortstack[l]{長期目標登録\\{\small\ttfamily register\_goal.py}} & 利用者が選んだ長期目標を登録する \\[3pt] \hline
+利用者 & M1-02 & \shortstack[l]{健康診断結果の編集・変更登録\\{\small\ttfamily save\_checkup.py}} & 健診結果を確認・編集し、新規登録または更新する \\[3pt] \hline
+利用者 & M1-03 & \shortstack[l]{食事内容手入力登録\\{\small\ttfamily register\_meal.py}} & 手入力または確認済みの食事内容を登録する \\[3pt] \hline
+利用者 & M1-04 & \shortstack[l]{睡眠手入力登録\\{\small\ttfamily register\_sleep.py}} & 就寝・起床時刻などを入力し、睡眠を記録する \\[3pt] \hline
+利用者 & M1-05 & \shortstack[l]{運動メニュー・体重手入力登録\\{\small\ttfamily register\_activity\_weight.py}} & 運動メニューまたは体重を手入力で登録する \\[3pt] \hline
+利用者 & M1-06 & \shortstack[l]{食事内容編集\\{\small\ttfamily update\_meal.py}} & 食事記録を修正し、振り返り画面に戻る \\[3pt] \hline
+利用者 & M1-07 & \shortstack[l]{睡眠編集\\{\small\ttfamily update\_sleep.py}} & 睡眠記録を修正し、振り返り画面に戻る \\[3pt] \hline
+利用者 & M1-08 & \shortstack[l]{運動メニュー・体重編集\\{\small\ttfamily update\_activity\_weight.py}} & 運動または体重の記録を修正し、振り返り画面に戻る \\[3pt] \hline
+利用者 & M1-09 & \shortstack[l]{タスク振り返り\\{\small\ttfamily review\_task.py}} & 設定したタスク数と達成数を表示する \\[3pt] \hline
+\end{tabular}}
+\end{center}
+\clearpage
+\begin{center}
+\refstepcounter{table}表\thetable\quad モジュール一覧（2/2）\par\medskip
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|l|l|}\hline
+区分 & ID & モジュール名・ファイル名 & 概要 \\ \hline
+利用者 & M1-10 & \shortstack[l]{食事振り返り\\{\small\ttfamily review\_meal.py}} & 摂取カロリーと栄養バランスの推移を表示する \\[3pt] \hline
+利用者 & M1-11 & \shortstack[l]{睡眠振り返り\\{\small\ttfamily review\_sleep.py}} & 睡眠時間の推移と平均を表示する \\[3pt] \hline
+利用者 & M1-12 & \shortstack[l]{運動振り返り\\{\small\ttfamily review\_exercise.py}} & 運動時間と消費カロリーの推移を表示する \\[3pt] \hline
+利用者 & M1-13 & \shortstack[l]{体重振り返り\\{\small\ttfamily review\_weight.py}} & 体重の推移を表示する \\[3pt] \hline
+利用者 & M1-14 & \shortstack[l]{健康診断結果読み取り\\{\small\ttfamily read\_checkup.py}} & 健康診断結果の写真から検査値を読み取る \\[3pt] \hline
+利用者 & M1-15 & \shortstack[l]{食事内容読み取り\\{\small\ttfamily read\_meal.py}} & 食事画面で選んだ写真を解析し、推定結果を表示する \\[3pt] \hline
+利用者 & M1-16 & \shortstack[l]{AIチャット（食事）\\{\small\ttfamily meal\_chat.py}} & 食事に関する相談を受け、献立の候補を提示する \\[3pt] \hline
+利用者 & M1-17 & \shortstack[l]{AIチャット（運動）\\{\small\ttfamily exercise\_chat.py}} & チャットで運動メニューを提案する \\[3pt] \hline
+利用者 & M1-18 & \shortstack[l]{ペット選択・名前決定\\{\small\ttfamily setup\_pet.py}} & 個人用ペットを選択し、名前を登録する \\[3pt] \hline
+利用者 & M1-19 & \shortstack[l]{振り返り画面表示\\{\small\ttfamily review\_display.py}} & 集計後または修正後に最新の振り返り画面を表示する \\[3pt] \hline
+利用者 & M1-20 & \shortstack[l]{利用者用企業ペット表示\\{\small\ttfamily user\_company\_pet.py}} & 所属企業の共有ペットを利用者向けに表示する \\[3pt] \hline
+管理者 & M2-01 & \shortstack[l]{CSVファイル読み取り\\{\small\ttfamily validate\_csv.py}} & 企業コードを取得し、CSVの重複を確認して社員を登録する \\[3pt] \hline
+管理者 & M2-02 & \shortstack[l]{社員編集\\{\small\ttfamily edit\_employee.py}} & 自社の社員の利用状態を変更する \\[3pt] \hline
+管理者 & M2-03 & \shortstack[l]{社員検索\\{\small\ttfamily search\_employee.py}} & 自社の社員を検索し、編集対象の候補を表示する \\[3pt] \hline
+管理者 & M2-04 & \shortstack[l]{管理者用企業ペット表示\\{\small\ttfamily admin\_company\_pet.py}} & 自社の共有ペットを企業管理者向けに表示する \\[3pt] \hline
+運営者 & M3-01 & \shortstack[l]{企業登録\\{\small\ttfamily register\_company.py}} & 企業情報と初期の企業管理者アカウントを登録する \\[3pt] \hline
+運営者 & M3-02 & \shortstack[l]{企業編集\\{\small\ttfamily update\_company.py}} & 企業コード以外の登録情報を変更する \\[3pt] \hline
+運営者 & M3-03 & \shortstack[l]{企業一覧表示\\{\small\ttfamily company\_list.py}} & 登録企業を一覧表示し、変更対象の選択を受け付ける \\[3pt] \hline
+\end{tabular}}
+\end{center}
+\endgroup
+
 \section{API設計}
 \subsection{健康診断結果読み取り}
 
