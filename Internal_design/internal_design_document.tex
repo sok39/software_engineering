@@ -465,8 +465,8 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 利用者 & M1-16 & \shortstack[l]{AIチャット（食事）\\{\small\ttfamily meal\_chat.py}} & 食事に関する相談を受け、献立の候補を提示する \\[3pt] \hline
 利用者 & M1-17 & \shortstack[l]{AIチャット（運動）\\{\small\ttfamily exercise\_chat.py}} & チャットで運動メニューを提案する \\[3pt] \hline
 利用者 & M1-18 & \shortstack[l]{ペット選択・名前決定\\{\small\ttfamily setup\_pet.py}} & 個人用ペットを選択し、名前を登録する \\[3pt] \hline
-利用者 & M1-19 & \shortstack[l]{振り返り画面表示\\{\small\ttfamily review\_display.py}} & 集計後または修正後に最新の振り返り画面を表示する \\[3pt] \hline
-利用者 & M1-20 & \shortstack[l]{利用者用企業ペット表示\\{\small\ttfamily user\_company\_pet.py}} & 所属企業の共有ペットを利用者向けに表示する \\[3pt] \hline
+利用者 & M1-19 & \shortstack[l]{振り返り画面表示\\{\small\ttfamily review\_display.py}} & 受け取った集計結果より振り返り画面を表示する \\[3pt] \hline
+利用者 & M1-20 & \shortstack[l]{利用者用企業ペット表示\\{\small\ttfamily user\_company\_pet.py}} & 所属企業の共有ペットを利用者向けに表示する利用者 & M1-21 & \shortstack[l]{AIチャット（睡眠）\\{\small\ttfamily user\_company\_pet.py}} & チャットで睡眠時間を提案する \\[3pt] \hline
 管理者 & M2-01 & \shortstack[l]{CSVファイル読み取り\\{\small\ttfamily validate\_csv.py}} & 企業コードを取得し、CSVの重複を確認して社員を登録する \\[3pt] \hline
 管理者 & M2-02 & \shortstack[l]{社員編集\\{\small\ttfamily edit\_employee.py}} & 自社の社員の利用状態を変更する \\[3pt] \hline
 管理者 & M2-03 & \shortstack[l]{社員検索\\{\small\ttfamily search\_employee.py}} & 自社の社員を検索し、編集対象の候補を表示する \\[3pt] \hline
@@ -683,6 +683,13 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 \centering
 \includegraphics[width=0.8\linewidth]{M1-20.png}
 \caption{利用者用企業ペット表示}
+\end{figure}
+
+\subsubsection{exercise\_chat.py}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{M1-21.png}
+\caption{AIチャット（睡眠）}
 \end{figure}
 
 \subsection{管理者}
