@@ -863,7 +863,7 @@ POST /exercise/suggestion
 \code{role}           & VARCHAR(20)  & NN, CHECK      & 権限 \\
                       &              &                & CHECK（normal, admin, operator）\\ \hline
 \code{status}         & VARCHAR(20)  & NN, CHECK, DF  & 利用状況 \\
-                      &              &                & CHECK（active, suspended, ended）\\
+                      &              &                & CHECK（before_start, active, suspended, ended）\\
                       &              &                & DF = active\\ \hline
 \code{is_first_login} & BOOLEAN      & NN, DF         & 初回ログインかどうか\\
                       &              &                & DF = TRUE（初回）\\ \hline
