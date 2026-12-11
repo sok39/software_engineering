@@ -820,5 +820,244 @@ POST /exercise/suggestion
 \end{table}
 
 \section{データベース設計}
+\subsection{制約条件の略語}
+\begin{itemize}
+\item PK：主キー
+\item FK：外部キー
+\item NN：NOT NULL
+\item AI：AUTO INCREMENT
+\item DF：DEFAULT
+\item UQ：UNIQUE
+\item CHECK：検査制約
+\end{itemize}
+
+\subsection{ER図}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{ER図.png}
+\caption{ER図}
+\label{fig:er}
+\end{figure}
+
+\subsection{アカウント・企業管理}
+
+\DBTable{companies（企業情報）}{
+\code{company_id}            & VARCHAR(50)  & PK, NN    & 企業コード\\ \hline
+\code{company_name}          & VARCHAR(255) & NN, UQ    & 企業名\\ \hline
+\code{phone_number}          & VARCHAR(20)  & NN        & 企業の連絡先電話番号\\ \hline
+\code{email}                 & VARCHAR(255) & NN        & 企業の連絡先メールアドレス\\ \hline
+\code{contract_people_count} & INTEGER      & NN, CHECK & 契約人数\\
+                             &              &           & CHECK（1以上）\\ \hline
+\code{contract_start_date}   & DATE         & NN        & 契約開始日\\ \hline
+\code{contract_end_date}     & DATE         & NN        & 契約終了日\\ \hline
+\code{usage_status}          & VARCHAR(20)  & NN, CHECK & 利用ステータス\\
+                             &              &           & CHECK（before\_start, active, suspended, ended）\\ \hline
+}
+
+\DBTable{users（ユーザー情報）}{
+\code{account_id}     & INTEGER      & PK, NN, AI     & 内部管理用のユーザーID\\ \hline
+\code{company_id}     & INTEGER      & FK,            & 企業コード\\ \hline
+\code{user_id}        & VARCHAR(50)  & NN             & ログイン時に入力するID\\ \hline
+\code{email}          & VARCHAR(255) & NN, UQ         & メールアドレス\\ \hline
+\code{password}       & VARCHAR(255) & NN             & ハッシュ化したパスワード\\ \hline
+\code{role}           & VARCHAR(20)  & NN, CHECK      & 権限 \\
+                      &              &                & CHECK（normal, admin, operator）\\ \hline
+\code{status}         & VARCHAR(20)  & NN, CHECK, DF  & 利用状況 \\
+                      &              &                & CHECK（active, suspended, ended）\\
+                      &              &                & DF = active\\ \hline
+\code{is_first_login} & BOOLEAN      & NN, DF         & 初回ログインかどうか\\
+                      &              &                & DF = TRUE（初回）\\ \hline
+}
+
+\DBTable{password\_reset\_tokens（パスワード再設定情報）}{
+\code{account_id}        & INTEGER      & PK, FK, NN & 内部管理用のユーザーID\\ \hline
+\code{verification_code} & VARCHAR(255) & NN         & ハッシュ化した認証コード\\ \hline
+\code{expires_at}        & DATE         & NN         & 認証コード有効期限\\ \hline
+}
+
+\DBTable{user\_profiles（プロフィール情報）}{
+\code{account_id}               & INTEGER      & PK, FK, NN & 内部管理用のユーザーID\\ \hline
+\code{gender}                   & VARCHAR(10)  & CHECK      & 性別\\
+                                &              &            & CHECK（male, female, other）\\ \hline
+\code{age}                      & INTEGER      & NN         & 年齢 \\ \hline              
+\code{exercise_experience}      & VARCHAR(20)  & CHECK      & 運動経験\\
+                                &              &            & CHECK（beginner, intermediate, advanced）\\ \hline
+\code{checkup_date}             & DATE         & NN         & 健康診断受診日\\ \hline
+\code{result_judgment}          & VARCHAR(50)  & NN         & 検査結果の判定\\ \hline
+\code{doctor_instruction}       & TEXT         & NN         & 医師からの指示\\ \hline
+\code{height}                   & DECIMAL(5,2) & NN         & 身長（cm）\\ \hline
+\code{weight}                   & DECIMAL(5,2) & NN         & 体重（kg）\\ \hline
+\code{systolic_blood_pressure}  & INTEGER      & NN         & 最高血圧（mmHg）\\ \hline
+\code{diastolic_blood_pressure} & INTEGER      & NN         & 最低血圧（mmHg）\\ \hline
+\code{waist_circumference}      & DECIMAL(5,2) & --         & 腹囲（cm）\\ \hline
+\code{fasting_blood_glucose}    & DECIMAL(5,2) & --         & 空腹時血糖値\\ \hline
+\code{hba1c}                    & DECIMAL(4,2) & --         & HbA1c（\%）\\ \hline
+\code{ldl_cholesterol}          & INTEGER      & --         & LDLコレステロール\\ \hline
+\code{hdl_cholesterol}          & INTEGER      & --         & HDLコレステロール\\ \hline
+\code{triglycerides}            & INTEGER      & --         & 中性脂肪\\ \hline
+\code{ast}                      & INTEGER      & --         & AST\\ \hline
+\code{alt}                      & INTEGER      & --         & ALT\\ \hline
+}
+
+\subsection{健康情報管理}
+
+\DBTable{weight\_records（体重情報）}{
+\code{weight_record_id} & INTEGER      & PK, NN, AI & 体重記録ID\\ \hline
+\code{account_id}       & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{weight}           & DECIMAL(5,2) & NN, CHECK  & 体重（kg）\\
+                        &              &            & CHECK（0より大きい）\\ \hline
+\code{weight_date}      & DATE         & NN         & 体重を記録した日\\ \hline
+}
+
+\DBTable{meal\_records（食事情報）}{
+\code{meal_record_id} & INTEGER      & PK, NN, AI & 食事記録ID\\ \hline
+\code{account_id}     & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{meal_date}      & DATE         & NN         & 食事を記録した日\\ \hline
+\code{meal_content}   & TEXT         & NN         & 1日に食べたもの\\ \hline
+\code{calories}       & DECIMAL(7,2) & --         & 1日の摂取カロリー（kcal）\\ \hline
+\code{protein}        & DECIMAL(6,2) & --         & たんぱく質（g）\\ \hline
+\code{fat}            & DECIMAL(6,2) & --         & 脂質（g）\\ \hline
+\code{carbohydrates}  & DECIMAL(6,2) & --         & 炭水化物（g）\\ \hline
+}
+
+\DBTable{sleep\_records（睡眠情報）}{
+\code{sleep_record_id} & INTEGER      & PK, NN, AI & 睡眠記録ID\\ \hline
+\code{account_id}      & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{sleep_date}      & DATE         & NN         & 睡眠を記録した日\\ \hline
+\code{sleep_duration}  & DECIMAL(4,2) & NN, CHECK  & 睡眠時間（時間）\\
+                       &              &            & CHECK（0より大きい）\\ \hline
+}
+
+\DBTable{exercise\_records（運動情報）}{
+\code{exercise_record_id} & INTEGER      & PK, NN, AI & 運動記録ID\\ \hline
+\code{account_id}         & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
+\code{exercise_date}      & DATE         & NN         & 運動を記録した日\\ \hline
+\code{exercise_menu}      & TEXT         & NN         & 一日に行った運動内容、 運動時間（分）\\ \hline
+                          &              &            & CHECK（0より大きい）\\ \hline
+\code{calories_burned}    & DECIMAL(7,2) & CHECK      & 1日の推定消費カロリー（kcal）\\
+                          &              &            & CHECK（0より大きい）\\ \hline
+}
+
+\subsection{目標・タスク管理}
+
+\DBTable{health\_goals（目標情報）}{
+\code{account_id}   & INTEGER & PK, FK, NN & 内部管理用のユーザーID\\ \hline
+\code{goal_content} & TEXT    & NN         & 長期目標の内容\\ \hline
+\code{start_date}   & DATE    & NN         & 目標開始日\\ \hline
+\code{end_date}     & DATE    & NN         & 目標達成期限\\ \hline
+}
+
+\DBTable{daily\_tasks（タスク情報）}{
+\code{task_id}       & INTEGER     & PK, NN, AI    & タスクID\\ \hline
+\code{account_id}    & INTEGER     & FK, NN        & 内部管理用のユーザーID\\ \hline
+\code{task_date}     & DATE        & NN            & タスクを設定した日\\ \hline
+\code{task_category} & VARCHAR(20) & NN, CHECK     & タスクの種類\\
+                     &             &               & CHECK（meal, sleep, exercise）\\ \hline
+\code{task_content}  & TEXT        & NN            & タスクの内容\\ \hline
+\code{is_completed}  & BOOLEAN     & NN, DF        & 達成したかどうか\\
+                     &             &               & DF = FALSE（未達成）\\ \hline
+}
+
+\DBTable{monthly\_task\_summaries（月間タスク達成情報）}{
+\code{account_id}               & INTEGER & PK, FK, NN    & 内部管理用のユーザーID\\ \hline
+\code{target_month}             & DATE    & PK, NN        & 集計対象月（月初の日付）\\ \hline
+\code{meal_completed_count}     & INTEGER & NN, DF, CHECK & 食事タスクの達成数\\
+                                &         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{meal_task_count}          & INTEGER & NN, DF, CHECK & 食事タスクの設定数\\
+                                &         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{sleep_completed_count}    & INTEGER & NN, DF, CHECK & 睡眠タスクの達成数\\
+                                &         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{sleep_task_count}         & INTEGER & NN, DF, CHECK & 睡眠タスクの設定数\\
+                                &         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{exercise_completed_count} & INTEGER & NN, DF, CHECK & 運動タスクの達成数\\
+                                &         &               & DF = 0, CHECK（0以上）\\ \hline
+\code{exercise_task_count}      & INTEGER & NN, DF, CHECK & 運動タスクの設定数\\
+                                &         &               & DF = 0, CHECK（0以上）\\ \hline
+}
+
+\subsection{ペット管理}
+
+\DBTable{pet\_types（ペット種類・形態情報）}{
+\code{pet_type_name} & VARCHAR(50) & PK, NN         & ペットの種類名\\ \hline
+\code{form_number}   & INTEGER     & PK, NN, CHECK  & 進化段階\\
+                     &             &                & CHECK（-1以上2以下）\\ \hline
+\code{form_name}     & VARCHAR(50) & NN             & 形態名\\ \hline
+\code{description}   & TEXT        & --             & ペットの説明\\ \hline
+}
+
+\DBTable{user\_pets（個人用ペット情報）}{
+\code{pet_id}            & INTEGER     & PK, NN, AI    & ペットID\\ \hline
+\code{account_id}        & INTEGER     & FK, NN        & 内部管理用のユーザーID\\ \hline
+\code{pet_type_name}     & VARCHAR(50) & FK, NN        & ペットの種類名\\ \hline
+\code{form_number}       & INTEGER     & FK, NN        & 現在の進化段階\\ \hline
+\code{pet_name}          & VARCHAR(50) & NN            & ペットの名前\\ \hline
+\code{level}             & INTEGER     & NN, DF, CHECK & ペットのレベル\\
+                         &             &               & DF = 1, CHECK（-5以上15以下）\\ \hline
+\code{experience_points} & INTEGER     & NN, DF, CHECK & 現在の経験値\\
+                         &             &               & DF = 0, CHECK（0以上）\\ \hline
+\code{birthday}          & DATE        & NN, DF        & ペットが誕生した日\\
+                         &             &               & DF = CURRENT\_DATE\\ \hline
+\code{is_current}        & BOOLEAN     & NN, DF        & 現在育てているペットか\\
+                         &             &               & DF = TRUE（現在育てているペットである）\\ \hline
+\code{max_form_number}   & INTEGER     & NN, DF, CHECK & どの形態まで進むことができたか\\
+                         &             &               & DF = 0, CHECK（-1以上2以下）\\ \hline
+\code{last_experience_}  & DATE        & --            & 最後に経験値を付与した日\\
+\code{granted_date}      &             &               & \\ \hline
+}
+
+\DBTable{company\_pets（企業共有ペット情報）}{
+\code{pet_id}            & INTEGER     & PK, NN, AI    & ペットID\\ \hline
+\code{company_id}        & VARCHAR(50) & FK, NN        & 企業コード\\ \hline
+\code{pet_type_name}     & VARCHAR(50) & FK, NN        & ペットの種類名\\ \hline
+\code{form_number}       & INTEGER     & FK, NN        & 現在の進化段階\\ \hline
+\code{pet_name}          & VARCHAR(50) & NN            & ペットの名前\\ \hline
+\code{level}             & INTEGER     & NN, DF, CHECK & ペットのレベル\\
+                         &             &               & DF = 1, CHECK（-5以上15以下）\\ \hline
+\code{experience_points} & INTEGER     & NN, DF, CHECK & 現在の経験値\\
+                         &             &               & DF = 0, CHECK（0以上）\\ \hline
+\code{birthday}          & DATE        & NN, DF        & ペットが誕生した日\\
+                         &             &               & DF = CURRENT\_DATE\\ \hline
+\code{is_current}        & BOOLEAN     & NN, DF        & 現在育てているペットか\\
+                         &             &               & DF = TRUE（現在育てているペットである）\\ \hline
+\code{max_form_number}   & INTEGER     & NN, DF, CHECK & どの形態まで進むことができたか\\
+                         &             &               & DF = 0, CHECK（-1以上2以下）\\ \hline
+\code{last_experience_}  & DATE        & --            & 最後に経験値を付与した日\\
+\code{granted_date}      &             &               & \\ \hline
+}
+
+\DBTable{pet\_growth（ペット成長情報）}{
+\code{pet_id}               & INTEGER     & PK, FK, NN    & ペットID\\ \hline
+\code{gained_experience}    & INTEGER     & NN            & 今回付与した経験値\\ \hline
+\code{previous_experience}  & INTEGER     & NN            & 付与前の経験値\\ \hline
+\code{previous_level}       & INTEGER     & NN, CHECK     & 付与前のレベル\\
+                            &             &               & CHECK（-5以上15以下）\\ \hline
+\code{previous_form_number} & INTEGER     & NN, CHECK     & 付与前の進化段階\\ 
+                            &             &               & CHECK（-1以上2以下）\\ \hline
+\code{is_notified}          & BOOLEAN     & NN, DF        & 通知済みかどうか\\
+                            &             &               & DF = FALSE（未通知）\\ \hline
+\code{requires_new_pet}     & BOOLEAN     & NN, DF        & 新しいペットの選択が必要かどうか\\
+                            &             &               & DF = FALSE（新ペットの選択は不要）\\ \hline
+}
+
+\subsection{外部キー・複合キーの補足}
+\begin{itemize}[leftmargin=2em]
+\item \code{users.company_id} 、\code{company_pets.company_id}は \code{companies.company_id} を参照する。
+\item \code{password_reset_tokens.account_id} 、 \code{user_profiles.account_id} 、\code{weight_records.account_id}、
+\code{meal_records.account_id}、\code{sleep_records.account_id}、\code{exercise_records.account_id}、
+\code{health_goals.account_id}、\code{daily_tasks.account_id}、\code{monthly_task_summaries.account_id}、
+\code{user_pets.account_id}は \code{users.account_id} を参照する。
+\item \code{user_pets} と \code{company_pets} の \code{pet_type_name} と \code{form_number} は、\code{pet_types} の複合主キーを参照する。
+\item \code{pet_growth.pet_id}は\code{user_pets.pet.id}を参照する。
+\item \code{users} の \code{company_id} と \code{user_id} は複合UNIQUE制約。
+\item \code{weight_records} の \code{account_id} と \code{weight_date}を組み合わせた複合UNIQUE制約。
+\item \code{meal_records} の \code{account_id} と \code{meal_date}を組み合わせた複合UNIQUE制約。
+\item \code{sleep_records} の \code{account_id} と \code{sleep_date}を組み合わせた複合UNIQUE制約。
+\item \code{exercise_records} の \code{account_id} と \code{exercise_date}を組み合わせた複合UNIQUE制約。
+\item \code{daily_tasks} は \code{account_id}、\code{task_date}、\code{task_category} の3カラムで複合UNIQUE制約。
+\item \code{monthly_task_summaries} は \code{account_id} と \code{target_month} の複合主キー。
+\item \code{pet_types} は \code{pet_type_name} と \code{form_number} の複合主キー。
+\end{itemize}
+
+
 
 \end{document}
