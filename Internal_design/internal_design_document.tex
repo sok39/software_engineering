@@ -1022,7 +1022,6 @@ POST /exercise/suggestion
 \code{account_id}         & INTEGER      & FK, NN     & 内部管理用のユーザーID\\ \hline
 \code{exercise_date}      & DATE         & NN         & 運動を記録した日\\ \hline
 \code{exercise_menu}      & TEXT         & NN         & 一日に行った運動内容、 運動時間（分）\\ \hline
-                          &              &            & CHECK（0より大きい）\\ \hline
 \code{calories_burned}    & DECIMAL(7,2) & CHECK      & 1日の推定消費カロリー（kcal）\\
                           &              &            & CHECK（0より大きい）\\ \hline
 }
