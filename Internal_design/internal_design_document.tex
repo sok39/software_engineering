@@ -1,32 +1,12 @@
-\documentclass[uplatex,dvipdfmx]{jlreq}
-%\documentclass{jlreq}
+%\documentclass[uplatex,dvipdfmx]{jlreq}
+\documentclass{jlreq}
 \usepackage{amsmath,amssymb, listings, graphicx, float, hyperref, subcaption, makecell}
 \usepackage[margin=17mm]{geometry}
-\usepackage{longtable}
-\usepackage{array}
-\usepackage{caption}
-\usepackage{booktabs}
-\usepackage{enumitem}
 
-\newcommand{\code}[1]{\url{#1}}
-
-\newcommand{\DBTable}[2]{%
-\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.19\textwidth}|
->{\raggedright\arraybackslash}p{0.16\textwidth}|
->{\raggedright\arraybackslash}p{0.23\textwidth}|
->{\raggedright\arraybackslash}p{0.30\textwidth}|}
-\caption{#1}\\
-\hline
-\textbf{カラム名} & \textbf{データタイプ} & \textbf{制約条件} & \textbf{説明・補足}\\
-\hline
-\endfirsthead
-\endhead
-#2
-\end{longtable}
-\normalsize
+\lstset{
+  frame=single,
+  basicstyle=\ttfamily,
 }
-
 
 \begin{document}
 
@@ -253,7 +233,8 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
     \item 変数名および関数名にはキャメルケースを使用する。(例: userName, toggleVisibility)
     \item 定数名にはアッパースネークケースを使用する。(例: MAX\_COUNT)
     \item コメントアウトは // または /* */ を使用し、処理の意図を適切に記述する。
-    \item ES6+ の構文を積極的に活用し、文字列結合にはテンプレートリテラルやアロー関数を適宜使用する。(例: \texttt{Hello, \$\{userName\}} や \texttt{const handleClick = () => \{...\};})    \item 文の末尾にはセミコロン(;)を必ず記述する。
+    \item ES6+ の構文を積極的に活用し、文字列結合にはテンプレートリテラルやアロー関数を適宜使用する。(例: `Hello, \${userName}`やcount handleClick = () => {...};)
+    \item 文の末尾にはセミコロン(;)を必ず記述する。
     \item 演算子の前後およびカンマ(,)の後ろにはスペースを入れる。(例: a + b や func(x, y))
     \item 厳密等価演算子( === または !== )を使用、 == や != の使用は原則避ける。
     \item 括弧のスタイルは、開き括弧 { を同じ行に記述し、閉じ括弧 } を新しい行に記述する。
@@ -456,7 +437,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 共通処理 & M0-05 & \shortstack[l]{認証コード\\{\small\ttfamily verify\_code.py}} & 認証コードを送信し、入力されたコードを照合する \\[3pt] \hline
 共通処理 & M0-06 & \shortstack[l]{ペット図鑑\\{\small\ttfamily pet\_guide.py}} & 育成したペットの成長履歴を図鑑形式で表示する \\[3pt] \hline
 共通処理 & M0-07 & \shortstack[l]{ペット成長\\{\small\ttfamily pet\_growth.py}} & 経験値を計算し、ペットの成長状態を更新する \\[3pt] \hline
-共通処理 & M0-08 & \shortstack[l]{企業ペット情報集計\\{\small\ttfamily company\_pet\_tally.py}} & 社員の達成状況を集計し、企業ペットの成長に反映する \\[3pt] \hline
+共通処理 & M0-08 & \shortstack[l]{企業ペット情報集計\\{\small\ttfamily {company\_pet\_tally.py}}} & 社員の達成状況を集計し、企業ペットの成長に反映する \\[3pt] \hline
 共通処理 & M0-09 & \shortstack[l]{ホーム画面表示\\{\small\ttfamily display\_home.py}} & 利用者用または企業管理者用のホーム画面を表示する \\[3pt] \hline
 利用者 & M1-01 & \shortstack[l]{長期目標登録\\{\small\ttfamily register\_goal.py}} & 利用者が選んだ長期目標を登録する \\[3pt] \hline
 利用者 & M1-02 & \shortstack[l]{健康診断結果の編集・変更登録\\{\small\ttfamily save\_checkup.py}} & 健診結果を確認・編集し、新規登録または更新する \\[3pt] \hline
@@ -483,10 +464,10 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 利用者 & M1-15 & \shortstack[l]{食事内容読み取り\\{\small\ttfamily read\_meal.py}} & 食事画面で選んだ写真を解析し、推定結果を表示する \\[3pt] \hline
 利用者 & M1-16 & \shortstack[l]{AIチャット（食事）\\{\small\ttfamily meal\_chat.py}} & 食事に関する相談を受け、献立の候補を提示する \\[3pt] \hline
 利用者 & M1-17 & \shortstack[l]{AIチャット（運動）\\{\small\ttfamily exercise\_chat.py}} & チャットで運動メニューを提案する \\[3pt] \hline
-利用者 & M1-18 & \shortstack[l]{ペット選択・名前決定\\{\small\ttfamily choose\_pet\_and\_name.py}} & 個人用ペットを選択し、名前を登録する \\[3pt] \hline
+利用者 & M1-18 & \shortstack[l]{ペット選択・名前決定\\{\small\ttfamily {choose\_pet\_and\_name.py}}} & 個人用ペットを選択し、名前を登録する \\[3pt] \hline
 利用者 & M1-19 & \shortstack[l]{振り返り画面表示\\{\small\ttfamily review\_display.py}} & 受け取った集計結果より振り返り画面を表示する \\[3pt] \hline
-利用者 & M1-20 & \shortstack[l]{利用者用企業ペット表示\\{\small\ttfamily user\_company\_pet.py}} & 所属企業の共有ペットを利用者向けに表示する \\[3pt] \hline
-利用者 & M1-21 & \shortstack[l]{AIチャット（睡眠）\\{\small\ttfamily chat\_sleep\_task.py}} & チャットで睡眠時間を提案する \\[3pt] \hline
+利用者 & M1-20 & \shortstack[l]{利用者用企業ペット表示\\{\small\ttfamily user\_company\_pet.py}} & 所属企業の共有ペットを利用者向けに表示する \\[3pt] \hline 
+利用者 & M1-21 & \shortstack[l]{AIチャット（睡眠）\\{\small\ttfamily user\_company\_pet.py}} & チャットで睡眠時間を提案する \\[3pt] \hline
 管理者 & M2-01 & \shortstack[l]{CSVファイル読み取り\\{\small\ttfamily validate\_csv.py}} & 企業コードを取得し、CSVの重複を確認して社員を登録する \\[3pt] \hline
 管理者 & M2-02 & \shortstack[l]{社員編集\\{\small\ttfamily edit\_employee.py}} & 自社の社員の利用状態を変更する \\[3pt] \hline
 管理者 & M2-03 & \shortstack[l]{社員検索\\{\small\ttfamily search\_employee.py}} & 自社の社員を検索し、編集対象の候補を表示する \\[3pt] \hline
@@ -716,7 +697,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 \caption{AIチャット（食事）タスク}
 \end{figure}
 
-\subsubsection{chat\_exercise\_task.py}
+\subsubsection{chat\_exercise_task.py}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\linewidth]{M1-17.png}
@@ -929,7 +910,7 @@ POST /exercise/suggestion
 \code{role}           & VARCHAR(20)  & NN, CHECK      & 権限 \\
                       &              &                & CHECK（normal, admin, operator）\\ \hline
 \code{status}         & VARCHAR(20)  & NN, CHECK, DF  & 利用状況 \\
-                      &              &                & CHECK（before\_start, active, suspended, ended）\\
+                      &              &                & CHECK（before_start, active, suspended, ended）\\
                       &              &                & DF = active\\ \hline
 \code{is_first_login} & BOOLEAN      & NN, DF         & 初回ログインかどうか\\
                       &              &                & DF = TRUE（初回）\\ \hline
@@ -1067,8 +1048,10 @@ POST /exercise/suggestion
                          &             &               & DF = TRUE（現在育てているペットである）\\ \hline
 \code{max_form_number}   & INTEGER     & NN, DF, CHECK & どの形態まで進むことができたか\\
                          &             &               & DF = 0, CHECK（-1以上2以下）\\ \hline
-\code{last_experience_}  & DATE        & --            & 最後に経験値を付与した日\\
-\code{granted_date}      &             &               & \\ \hline
+\code{last_experience_granted_date}  & DATE        & --            & 最後に経験値を付与した日  \\ \hline %これでいいのかな？
+%\code{last_experience_}  & DATE        & --            & 最後に経験値を付与した日\\
+%\code{granted_date}      &             &               & \\ \hline
+
 }
 
 \DBTable{company\_pets（企業共有ペット情報）}{
@@ -1087,8 +1070,10 @@ POST /exercise/suggestion
                          &             &               & DF = TRUE（現在育てているペットである）\\ \hline
 \code{max_form_number}   & INTEGER     & NN, DF, CHECK & どの形態まで進むことができたか\\
                          &             &               & DF = 0, CHECK（-1以上2以下）\\ \hline
-\code{last_experience_}  & DATE        & --            & 最後に経験値を付与した日\\
-\code{granted_date}      &             &               & \\ \hline
+\code{last_experience_granted_date}  & DATE        & --            & 最後に経験値を付与した日      \\ \hline
+%\code{last_experience_}  & DATE        & --            & 最後に経験値を付与した日\\
+%\code{granted_date}      &             &               & \\ \hline
+
 }
 
 \DBTable{pet\_growth（ペット成長情報）}{
