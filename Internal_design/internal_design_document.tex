@@ -865,78 +865,209 @@ AIが提案した目標から利用者自身に合った目標を選択し、デ
 \end{figure}
 
 
+\setcounter{section}{6}
 \section{API設計}
+
+\noindent\begin{minipage}{\linewidth}
 \subsection{健康診断結果読み取り}
+\texttt{POST /health-checkup/analysis}
 
-POST /health-checkup/analysis
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{27mm}|>{\raggedright\arraybackslash}X|} \hline
+  Request & \texttt{image} (file) \\ \hline
+  送信側 & \texttt{multipart/form-data} \\ \hline
+  Response & \texttt{extracted\_health\_data} (dict) \\ \hline
+  成功例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"extracted\_health\_data": \{} \newline
+    \hspace*{2em}\texttt{"height\_cm": 165,} \newline
+    \hspace*{2em}\texttt{"weight\_kg": 58.0,} \newline
+    \hspace*{2em}\texttt{"BMI": 21.3,} \newline
+    \hspace*{2em}\texttt{"Systolic\_Blood\_Pressure\_mmHg": 120,} \newline
+    \hspace*{2em}\texttt{"Diastolic\_Blood\_Pressure\_mmHg": 75,} \newline
+    \hspace*{2em}\texttt{"blood\_glucose\_level\_mg/dl": 95} \newline
+    \hspace*{1em}\texttt{\}} \newline
+    \texttt{\}} \\ \hline
+  エラー例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"error": "検査値を読み取れません。もう一度送信しなおしてください。"} \newline
+    \texttt{\}} \\ \hline
+\end{tabularx}
+\end{center}
+\end{minipage}
+\par\medskip
 
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|c|l|} \hline
-    Request & image (file) \\ \hline
-    Response & extracted\_health\_data (dict) \\ \hline
-  \end{tabular}
-\end{table}
-
+\noindent\begin{minipage}{\linewidth}
 \subsection{食事画像読み取り}
+\texttt{POST /meal/image-analysis}
 
-POST /meal/image-analysis
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{27mm}|>{\raggedright\arraybackslash}X|} \hline
+  Request & \texttt{image} (file) \\ \hline
+  送信側 & \texttt{multipart/form-data} \\ \hline
+  Response & \texttt{foods} (list / dict) \\ \hline
+  成功例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"foods": [} \newline
+    \hspace*{2em}\texttt{\{} \newline
+    \hspace*{3em}\texttt{"food\_name": "白米",} \newline
+    \hspace*{3em}\texttt{"estimated\_calories\_kcal": 250} \newline
+    \hspace*{2em}\texttt{\},} \newline
+    \hspace*{2em}\texttt{\{} \newline
+    \hspace*{3em}\texttt{"food\_name": "焼き鮭",} \newline
+    \hspace*{3em}\texttt{"estimated\_calories\_kcal": 180} \newline
+    \hspace*{2em}\texttt{\}} \newline
+    \hspace*{1em}\texttt{]} \newline
+    \texttt{\}} \\ \hline
+  エラー例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"error": "料理を読み取れません。もう一度送信しなおしてください。"} \newline
+    \texttt{\}} \\ \hline
+\end{tabularx}
+\end{center}
+\end{minipage}
+\par\medskip
 
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|c|l|} \hline
-    Request & image (file) \\ \hline
-    Response & extracted\_meal\_text (str) \\ \hline
-  \end{tabular}
-\end{table}
-
+\noindent\begin{minipage}{\linewidth}
 \subsection{食事内容分析}
+\texttt{POST /meal/analysis}
 
-POST /meal/analysis
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{27mm}|>{\raggedright\arraybackslash}X|} \hline
+  Request & \texttt{meal\_data} (str) \\ \hline
+  送信側 & \texttt{application/json} \\ \hline
+  Response & \texttt{estimated\_calories} (float),
+              \texttt{pfc\_balance} (dict) \\ \hline
+  成功例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"estimated\_calories": 650.0,} \newline
+    \hspace*{1em}\texttt{"pfc\_balance": \{} \newline
+    \hspace*{2em}\texttt{"P": 20.0,} \newline
+    \hspace*{2em}\texttt{"F": 30.0,} \newline
+    \hspace*{2em}\texttt{"C": 50.0} \newline
+    \hspace*{1em}\texttt{\}} \newline
+    \texttt{\}} \\ \hline
+  エラー例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"error": "食事内容を分析できません。もう一度送信しなおしてください。"} \newline
+    \texttt{\}} \\ \hline
+\end{tabularx}
+\end{center}
+\end{minipage}
+\par\medskip
 
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|c|l|} \hline
-    Request & meal\_data (str) \\ \hline
-    Response & estimated\_calories (float), pfc\_balance (dict) \\ \hline
-  \end{tabular}
-\end{table}
-
+\noindent\begin{minipage}{\linewidth}
 \subsection{長期目標提案}
+\texttt{POST /goal/suggestion}
 
-POST /goal/suggestion
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{27mm}|>{\raggedright\arraybackslash}X|} \hline
+  Request & \texttt{profile\_data} (dict),
+              \texttt{user\_preferences} (dict) \\ \hline
+  送信側 & \texttt{application/json} \\ \hline
+  送信例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"profile\_data": \{} \newline
+    \hspace*{2em}\texttt{"age": 30,} \newline
+    \hspace*{2em}\texttt{"exercise\_experience": "beginner"} \newline
+    \hspace*{1em}\texttt{\},} \newline
+    \hspace*{1em}\texttt{"user\_preferences": \{} \newline
+    \hspace*{2em}\texttt{"desired\_goal": "運動を習慣にしたい"} \newline
+    \hspace*{1em}\texttt{\}} \newline
+    \texttt{\}} \\ \hline
+  Response & \texttt{goal\_candidates} (list) \\ \hline
+  成功例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"goal\_candidates": [} \newline
+    \hspace*{2em}\texttt{"次の健康診断まで、週3日、昼休みに10分歩く",} \newline
+    \hspace*{2em}\texttt{"次の健康診断まで、週2日、帰宅後に15分歩く"} \newline
+    \hspace*{1em}\texttt{]} \newline
+    \texttt{\}} \\ \hline
+  エラー例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"error": "目標の提案に必要なプロフィール情報がありません。"} \newline
+    \texttt{\}} \\ \hline
+\end{tabularx}
+\end{center}
+ageとexercise\_experienceはプロフィールの項目。desired\_goalは今回入力した希望。
+\end{minipage}
+\par\medskip
 
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|c|l|} \hline
-    Request & profile\_data (dict), user\_preferences (dict) \\ \hline
-    Response & goal\_candidates (list) \\ \hline
-  \end{tabular}
-\end{table}
-
+\noindent\begin{minipage}{\linewidth}
 \subsection{食事メニュー提案}
+\texttt{POST /meal/suggestion}
 
-POST /meal/suggestion
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{27mm}|>{\raggedright\arraybackslash}X|} \hline
+  Request & \texttt{profile\_data} (dict),
+              \texttt{goal\_data} (str),
+              \texttt{chat\_message} (str) \\ \hline
+  送信側 & \texttt{application/json} \\ \hline
+  送信例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"profile\_data": \{} \newline
+    \hspace*{2em}\texttt{"age": 30} \newline
+    \hspace*{1em}\texttt{\},} \newline
+    \hspace*{1em}\texttt{"goal\_data": "夕食に野菜を取り入れる",} \newline
+    \hspace*{1em}\texttt{"chat\_message": "豆腐とキャベツを使った和食を希望します。"} \newline
+    \texttt{\}} \\ \hline
+  Response & \texttt{suggested\_menu} (str),
+              \texttt{daily\_task} (str) \\ \hline
+  成功例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"suggested\_menu": "豆腐とキャベツのみそ汁、焼き魚、ご飯",} \newline
+    \hspace*{1em}\texttt{"daily\_task": "夕食のみそ汁にキャベツを加える"} \newline
+    \texttt{\}} \\ \hline
+  エラー例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"error": "食事に関する相談内容を入力してください。"} \newline
+    \texttt{\}} \\ \hline
+\end{tabularx}
+\end{center}
+\end{minipage}
+\par\medskip
 
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|c|l|} \hline
-    Request & profile\_data (dict), goal\_data (str), chat\_message (str) \\ \hline
-    Response & suggested\_menu (str), daily\_task (str) \\ \hline
-  \end{tabular}
-\end{table}
-
+\noindent\begin{minipage}{\linewidth}
 \subsection{運動メニュー提案}
+\texttt{POST /exercise/suggestion}
 
-POST /exercise/suggestion
-
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|c|l|} \hline
-    Request & profile\_data (dict), exercise\_experience (str), goal\_data (str), chat\_message (str) \\ \hline
-    Response & suggested\_menu (str), daily\_task (str) \\ \hline
-  \end{tabular}
-\end{table}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{27mm}|>{\raggedright\arraybackslash}X|} \hline
+  Request & \texttt{profile\_data} (dict),
+              \texttt{exercise\_experience} (str),
+              \texttt{goal\_data} (str),
+              \texttt{chat\_message} (str) \\ \hline
+  送信側 & \texttt{application/json} \\ \hline
+  送信例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"profile\_data": \{} \newline
+    \hspace*{2em}\texttt{"age": 30} \newline
+    \hspace*{1em}\texttt{\},} \newline
+    \hspace*{1em}\texttt{"exercise\_experience": "beginner",} \newline
+    \hspace*{1em}\texttt{"goal\_data": "週3日、昼休みに10分歩く",} \newline
+    \hspace*{1em}\texttt{"chat\_message": "昼休みの15分でできる運動を教えてください。"} \newline
+    \texttt{\}} \\ \hline
+  Response & \texttt{suggested\_menu} (str),
+              \texttt{daily\_task} (str) \\ \hline
+  成功例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"suggested\_menu": "昼休みに職場の周辺を10分間歩く",} \newline
+    \hspace*{1em}\texttt{"daily\_task": "昼休みに10分間のウォーキングを行う"} \newline
+    \texttt{\}} \\ \hline
+  エラー例 & 
+    \texttt{\{} \newline
+    \hspace*{1em}\texttt{"error": "運動経験を入力してください。"} \newline
+    \texttt{\}} \\ \hline
+\end{tabularx}
+\end{center}
+\end{minipage}
+\par\medskip
 
 \section{データベース設計}
 \subsection{制約条件の略語}
