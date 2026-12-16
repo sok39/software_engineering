@@ -945,7 +945,7 @@ POST /exercise/suggestion
 
 \DBTable{users（ユーザー情報）}{
 \code{account_id}     & INTEGER      & PK, NN, AI     & 内部管理用のユーザーID\\ \hline
-\code{company_id}     & INTEGER      & FK,            & 企業コード\\ \hline
+\code{company_id}     & VARCHAR(50)  & FK,            & 企業コード\\ \hline
 \code{user_id}        & VARCHAR(50)  & NN             & ログイン時に入力するID\\ \hline
 \code{email}          & VARCHAR(255) & NN, UQ         & メールアドレス\\ \hline
 \code{password}       & VARCHAR(255) & NN             & ハッシュ化したパスワード\\ \hline
@@ -961,7 +961,7 @@ POST /exercise/suggestion
 \DBTable{password\_reset\_tokens（パスワード再設定情報）}{
 \code{account_id}        & INTEGER      & PK, FK, NN & 内部管理用のユーザーID\\ \hline
 \code{verification_code} & VARCHAR(255) & NN         & ハッシュ化した認証コード\\ \hline
-\code{expires_at}        & DATE         & NN         & 認証コード有効期限\\ \hline
+\code{expires_at}        & DATETIME     & NN         & 認証コード有効期限\\ \hline
 }
 
 \DBTable{user\_profiles（プロフィール情報）}{
