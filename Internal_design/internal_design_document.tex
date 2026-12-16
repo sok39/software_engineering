@@ -235,7 +235,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
     \item HTML5を使用し、意味のあるセマンティックな要素( <header>, <main>, <nav>, <section>, <article>, <footer> など)を適切に使用する。
     \item 属性値は原則としてダブルクォーテーション(")で囲む。(例: <div class="container">)
     \item ユーザーにゅりょくや動的な文字を出力する際には、XSS対策のために適切にエスケープ処理を行う。
-    \item コメントアウトは <!-- コメント --> を使用、構造の区切りや意図を適切に記述する。
+    \item コメントアウトは \<!-- コメント --\> を使用、構造の区切りや意図を適切に記述する。
     \item スタイル(CSS)およびスクリプト(JavaScript)は原則として外部ファイルに分離し、インライン記述は最小限にとどめる。
     \item 画像( <img> )には代替テキスト( alt 属性)を原則記述する。(装飾目的で意味を持たないなら alt="" とする)
   \end{itemize}
@@ -255,7 +255,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
   \subsection{JavaScript}
   \begin{itemize}
     \item インデントにはスペース(2つまたは4つ)を使用、階層やブロックを揃える。
-    \item 変数宣言には count または let を使用し、 varは使用しない。(再代入しない値は原則として count を使用する)
+    \item 変数宣言には const または let を使用し、 varは使用しない。(再代入しない値は原則として const を使用する)
     \item 変数名および関数名にはキャメルケースを使用する。(例: userName, toggleVisibility)
     \item 定数名にはアッパースネークケースを使用する。(例: MAX\_COUNT)
     \item コメントアウトは // または /* */ を使用し、処理の意図を適切に記述する。
@@ -495,6 +495,7 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 利用者 & M1-20 & \shortstack[l]{利用者用企業ペット表示\\{\small\ttfamily user\_company\_pet.py}} & 所属企業の共有ペットを利用者向けに表示する \\[3pt] \hline 
 利用者 & M1-21 & \shortstack[l]{AIチャット（睡眠）\\{\small\ttfamily chat\_sleep\_task.py}} & チャットで睡眠時間を提案する \\[3pt] \hline
 利用者 & M1-22 & \shortstack[l]{消費カロリー計算\\{\small\ttfamily calorie.py}} & 運動による消費カロリーを計算する \\[3pt] \hline
+利用者 & M1-23 & \shortstack[l]{タスク達成チェック\\{\small\ttfamily task_check.py}} & タスクを達成したかをチェックする \\[3pt] \hline
 利用者 & M1-24 & \shortstack[l]{ペットの成長通知\\{\small\ttfamily company\_pet\_growth\_notice.py}} & 個人ペットのレベルアップなどの成長を利用者に通知する \\[3pt] \hline
 管理者 & M2-01 & \shortstack[l]{CSVファイル読み取り\\{\small\ttfamily reading\_csv.py}} & 企業コードを取得し、CSVの重複を確認して社員を登録する \\[3pt] \hline
 管理者 & M2-02 & \shortstack[l]{社員編集\\{\small\ttfamily edit\_employee.py}} & 自社の社員の利用状態を変更する \\[3pt] \hline
@@ -765,6 +766,13 @@ AIの提案を確認・修正して、一日あたりの目標を設定します
 \centering
 \includegraphics[width=0.8\textwidth,height=0.75\textheight,keepaspectratio]{M1-22.png}
 \caption{消費カロリー計算}
+\end{figure}
+
+\subsubsection{task_check.py}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,height=0.75\textheight,keepaspectratio]{M1-23.png}
+\caption{タスク達成チェック}
 \end{figure}
 
 \subsubsection{company\_pet\_growth\_notice.py}
